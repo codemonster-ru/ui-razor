@@ -10,6 +10,8 @@ use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
 use Codemonster\Ui\Support\PropBag;
+use Codemonster\Ui\Support\MenuIcon;
+use Codemonster\Ui\Support\Url;
 use Codemonster\View\EngineInterface;
 use InvalidArgumentException;
 
@@ -27,24 +29,29 @@ final class CmNavMenu implements ComponentInterface
     {
         $props = new PropBag($context->props());
         $items = $this->normalizeItems($props->array('items'));
-        $active = $props->nullableString('value');
+        $active = $props->nullableString('value', $props->nullableString('default-value'));
         $requested = $props->nullableArray('expandedValues');
         $expanded = $requested === null
             ? $this->expandToActive($items, [], $active)
             : array_values(array_filter($requested, static fn (mixed $value): bool => is_string($value)));
 
-        $variant = $props->oneOf('variant', ['sidebar', 'inline'], 'sidebar');
+        $variant = $props->oneOf('variant', ['sidebar', 'inline', 'pills'], 'sidebar');
+        $compact = $props->bool('compact');
+        $mode = $props->oneOf('expand-mode', ['single', 'multiple'], 'multiple');
+        $label = $props->string('aria-label', 'Main navigation');
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-nav-menu', "cm-nav-menu--{$variant}")
+            ->addWhen($variant === 'sidebar' && $compact, 'cm-nav-menu--sidebar-compact')
             ->add($this->optionalString($attributes->get('class')))
             ->value();
 
         return RenderedHtml::fromTrustedString(rtrim($this->views->render('components.nav-menu', [
-            'nodes' => $this->buildNodes($items, 0, $active, $expanded),
-            'ariaLabel' => $props->string('ariaLabel', 'Main navigation'),
+            'nodes' => $this->buildNodes($context, $items, 0, $active, $expanded),
+            'ariaLabel' => $label,
             'classes' => $classes,
-            'attributes' => $attributes->without(['class', 'aria-label', 'data-cm-controller'])->render(),
+            'mode' => $mode,
+            'attributes' => $attributes->without(['class', 'aria-label', 'data-cm-controller', 'data-cm-nav-menu-expand-mode'])->render(),
         ]), "\r\n"));
     }
 
@@ -54,7 +61,7 @@ final class CmNavMenu implements ComponentInterface
      *
      * @return list<array<string, mixed>>
      */
-    private function buildNodes(array $items, int $level, ?string $active, array $expanded): array
+    private function buildNodes(ComponentRenderContext $context, array $items, int $level, ?string $active, array $expanded): array
     {
         $nodes = [];
 
@@ -83,11 +90,20 @@ final class CmNavMenu implements ComponentInterface
                 ->value();
 
             $isLink = $item['href'] !== null;
+            /** @var string $itemValue */
+            $itemValue = $item['value'];
+            $slot = 'item' . str_replace(' ', '', ucwords(str_replace('-', ' ', $itemValue)));
+            /** @var string|null $leading */
+            $leading = $item['leadingIcon'];
+            $external = $isLink && !$item['disabled'] && $item['target'] === '_blank';
             $nodes[] = [
                 'kind' => $isGroup ? 'group' : ($isBranch ? 'branch' : 'leaf'),
                 'tag' => $isLink ? 'a' : 'button',
                 'value' => $item['value'],
                 'label' => $item['label'],
+                'itemContent' => $context->hasSlot($slot) ? $context->slot($slot) : null,
+                'leadingIcon' => MenuIcon::render($this->views, $leading, 'cm-nav-menu__leading-icon'),
+                'externalIcon' => $external ? MenuIcon::render($this->views, 'externalLink', 'cm-nav-menu__external-icon') : null,
                 'level' => $level,
                 'href' => $isLink && !$item['disabled'] ? $item['href'] : null,
                 'target' => $isLink ? $item['target'] : null,
@@ -99,7 +115,7 @@ final class CmNavMenu implements ComponentInterface
                 'nativeDisabled' => !$isLink && !$isBranch && $item['disabled'],
                 'nodeClasses' => $nodeClasses,
                 'itemClasses' => $itemClasses,
-                'children' => $hasChildren ? $this->buildNodes($children, $level + 1, $active, $expanded) : [],
+                'children' => $hasChildren ? $this->buildNodes($context, $children, $level + 1, $active, $expanded) : [],
             ];
         }
 
@@ -182,9 +198,10 @@ final class CmNavMenu implements ComponentInterface
                 'value' => $item['value'],
                 'label' => $item['label'],
                 'kind' => ($item['kind'] ?? 'item') === 'group' ? 'group' : 'item',
-                'href' => is_string($item['href'] ?? null) ? $item['href'] : null,
+                'href' => is_string($item['href'] ?? null) ? Url::link($item['href']) : null,
                 'target' => is_string($item['target'] ?? null) ? $item['target'] : null,
-                'rel' => is_string($item['rel'] ?? null) ? $item['rel'] : null,
+                'rel' => Url::linkRel(is_string($item['target'] ?? null) ? $item['target'] : null, is_string($item['rel'] ?? null) ? $item['rel'] : null),
+                'leadingIcon' => is_string($item['leading-icon'] ?? null) ? $item['leading-icon'] : null,
                 'disabled' => ($item['disabled'] ?? false) === true,
                 'children' => is_array($children) ? $this->normalizeItems($children) : [],
             ];

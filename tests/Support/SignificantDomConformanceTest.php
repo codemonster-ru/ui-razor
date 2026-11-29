@@ -36,7 +36,7 @@ final class SignificantDomConformanceTest extends TestCase
     /** @return iterable<string, array{string, string, string, bool, bool}> */
     public static function caseProvider(): iterable
     {
-        $path = dirname(__DIR__, 4) . '/contracts/significant-dom-conformance.json';
+        $path = \Codemonster\Ui\Tests\Support\CanonicalFixtures::root() . '/significant-dom-conformance.json';
         $contents = file_get_contents($path);
 
         if ($contents === false) {

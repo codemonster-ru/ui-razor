@@ -10,6 +10,7 @@ use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
 use Codemonster\Ui\Support\PropBag;
+use Codemonster\Ui\Support\Url;
 use Codemonster\View\EngineInterface;
 use InvalidArgumentException;
 
@@ -40,9 +41,9 @@ final class CmLink implements ComponentInterface
             ->value();
 
         return RenderedHtml::fromTrustedString(rtrim($this->views->render('components.link', [
-            'href' => $href,
+            'href' => Url::link($href),
             'classes' => $classes,
-            'rel' => $rel ?? ($target === '_blank' ? 'noopener noreferrer' : null),
+            'rel' => Url::linkRel($target, $rel),
             'attributes' => $attributes->without(['class', 'href', 'rel'])->render(),
             'content' => $context->slot('default'),
         ]), "\r\n"));

@@ -9,6 +9,7 @@ use Codemonster\Razor\Components\Contracts\ComponentInterface;
 use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
+use Codemonster\Ui\Support\DomId;
 use Codemonster\Ui\Support\PropBag;
 use Codemonster\Ui\Support\SelectOptions;
 use Codemonster\View\EngineInterface;
@@ -21,10 +22,12 @@ final class CmSelect implements ComponentInterface
     public function render(ComponentRenderContext $context): RenderedHtml
     {
         $props = new PropBag($context->props());
-        $id = $props->string('id');
-
-        if (trim($id) === '') {
-            throw new InvalidArgumentException('Select id must be a non-empty string.');
+        $id = DomId::required($props->string('id'));
+        $placement = $props->oneOf('placement', ['bottom-start', 'bottom-end'], 'bottom-start');
+        $portal = $props->nullableString('teleport-to');
+        $inline = $props->bool('disable-teleport');
+        if ($portal !== null && $portal !== 'body' && preg_match('/^#[a-zA-Z][a-zA-Z0-9_-]*$/D', $portal) !== 1) {
+            throw new InvalidArgumentException('Select portal must be body or an HTML identifier selector.');
         }
 
         $options = SelectOptions::normalize($props->array('options'));
@@ -39,6 +42,7 @@ final class CmSelect implements ComponentInterface
         $hasClear = $clearable && !$disabled;
         $attributes = new AttributeBag($props->remaining());
         $name = $this->optionalString($attributes->get('name'));
+        $form = (new AttributeBag(['form' => $attributes->text('form')]))->render();
         $classes = (new ClassBuilder())->add('cm-select', "cm-select--{$size}")
             ->addWhen($invalid, 'cm-select--invalid')->add($this->optionalString($attributes->get('class')))->value();
 
@@ -55,8 +59,14 @@ final class CmSelect implements ComponentInterface
             'label' => $label !== '' ? $label : (string) $placeholder, 'placeholder' => $placeholder,
             'invalid' => $invalid, 'disabled' => $disabled, 'required' => $required, 'classes' => $classes,
             'hasClear' => $hasClear, 'clearLabel' => $clearLabel, 'name' => $name,
+            'form' => $form,
+            'teleport' => $inline ? null : $portal,
+            'placement' => $placement === 'bottom-end' ? $placement : null,
+            'leading' => $context->hasSlot('leading') ? $context->slot('leading') : null,
+            'trailing' => $context->hasSlot('trailing') ? $context->slot('trailing') : null,
             'attributes' => $attributes
-                ->without(['class', 'id', 'name', 'value', 'disabled', 'required', 'aria-invalid', 'aria-expanded'])
+                ->without(['class', 'id', 'name', 'form', 'value', 'disabled', 'required', 'type', 'role', 'aria-invalid', 'aria-expanded',
+                    'aria-required', 'aria-controls', 'aria-haspopup', 'data-cm-select-teleport-to', 'data-cm-filled'])
                 ->render(),
         ]), "\r\n"));
     }

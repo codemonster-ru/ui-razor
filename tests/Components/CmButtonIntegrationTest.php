@@ -79,7 +79,7 @@ final class CmButtonIntegrationTest extends TestCase
     private function engine(): RazorEngine
     {
         $components = new ComponentRegistry();
-        $components->register(new UiComponentProvider());
+        $components->register(\Codemonster\Ui\Tests\Support\TestProvider::create($this->root . '/components-cache'));
 
         return new RazorEngine(new DefaultLocator($this->views), cachePath: $this->cache, components: $components);
     }

@@ -56,7 +56,7 @@ final class SignificantDom
     private static function rules(): array
     {
         if (self::$rules === null) {
-            $path = dirname(__DIR__, 4) . '/contracts/significant-dom.json';
+            $path = \Codemonster\Ui\Tests\Support\CanonicalFixtures::root() . '/significant-dom.json';
             $contents = file_get_contents($path);
 
             if ($contents === false) {

@@ -23,7 +23,7 @@ final class CmInput implements ComponentInterface
     {
         $props = new PropBag($context->props());
         $value = $props->string('value');
-        $type = $props->oneOf('type', ['text', 'email', 'password', 'search', 'tel', 'url'], 'text');
+        $type = $props->oneOf('type', ['text', 'email', 'number', 'password', 'search', 'tel', 'url'], 'text');
         $size = $props->oneOf('size', ['sm', 'md', 'lg'], 'md');
         $invalid = $props->bool('invalid');
         $disabled = $props->bool('disabled');

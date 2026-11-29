@@ -47,9 +47,9 @@ final class MenuItems
             $items[] = [
                 'id' => $value['id'],
                 'label' => $value['label'],
-                'href' => $value['href'] ?? null,
+                'href' => Url::link($value['href'] ?? null),
                 'target' => $value['target'] ?? null,
-                'rel' => $value['rel'] ?? (($value['target'] ?? null) === '_blank' ? 'noopener noreferrer' : null),
+                'rel' => Url::linkRel($value['target'] ?? null, $value['rel'] ?? null),
                 'disabled' => $disabled,
                 'active' => $value['active'] ?? false,
                 'tone' => $value['tone'] ?? 'default',

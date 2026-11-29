@@ -24,7 +24,13 @@ final class CmPopover implements ComponentInterface
         $props = new PropBag($context->props());
         $id = $props->string('id');
         $label = $props->string('label');
-        $open = $props->bool('open');
+        $open = $props->bool('open', $props->bool('default-open'));
+        $focusOnOpen = $props->bool('focus-on-open');
+        $policy = (new AttributeBag([
+            'data-cm-popover-close-on-outside-click' => $props->bool('close-on-outside-click', true) ? null : 'false',
+            'data-cm-popover-close-on-escape' => $props->bool('close-on-escape', true) ? null : 'false',
+            'data-cm-popover-focus-on-open' => $focusOnOpen ? 'true' : null,
+        ]))->render();
         $disabled = $props->bool('disabled');
         $placement = $props->oneOf('placement', ['top', 'bottom-start', 'bottom-end'], 'bottom-start');
         if (trim($id) === '' || trim($label) === '') {
@@ -46,8 +52,11 @@ final class CmPopover implements ComponentInterface
             'open' => $open,
             'disabled' => $disabled,
             'content' => $context->slot('default'),
+            'policy' => $policy,
+            'focusOnOpen' => $focusOnOpen,
             'classes' => $classes,
-            'attributes' => $attributes->without(['class', 'data-cm-controller'])->render(),
+            'attributes' => $attributes->without(['class', 'data-cm-controller', 'data-cm-popover-close-on-outside-click',
+                'data-cm-popover-close-on-escape', 'data-cm-popover-focus-on-open'])->render(),
         ]), "\r\n"));
     }
 

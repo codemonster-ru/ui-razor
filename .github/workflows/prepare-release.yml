@@ -1,0 +1,47 @@
+name: Prepare a local release candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, intl, mbstring
+          coverage: none
+          tools: composer:v2
+      - run: npm ci --ignore-scripts
+      - run: npm run contracts
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer check
+      - name: Rebuild the asset graph and candidate twice
+        run: |
+          npm run assets
+          npm run reference
+          python3 scripts/package-candidate.py .cache/candidate-a.zip
+          npm run assets
+          npm run reference
+          python3 scripts/package-candidate.py .cache/candidate-b.zip
+          cmp .cache/candidate-a.zip .cache/candidate-b.zip
+          git archive --format=tar --prefix=ui-razor/ -o .cache/git-dist.tar HEAD
+          python3 scripts/verify-dist.py .cache/candidate-a.zip .cache/git-dist.tar
+          cp .cache/candidate-a.zip .cache/ui-razor-2.0.0-rc.1.zip
+          sha256sum .cache/ui-razor-2.0.0-rc.1.zip > .cache/ui-razor.sha256
+      - run: bash scripts/check-consumers.sh .cache/ui-razor-2.0.0-rc.1.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-razor-release-candidate
+          path: |
+            .cache/ui-razor-2.0.0-rc.1.zip
+            .cache/ui-razor.sha256

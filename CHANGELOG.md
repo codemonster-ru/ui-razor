@@ -2,6 +2,14 @@
 
 All notable changes to this package will be documented in this file.
 
+## 2.0.0-rc.1
+
+- Implements the 60-component CodeMonster UI 2.x server catalog.
+- Ships the pinned CSS, tokens, fonts, icon data and optional Vanilla Runtime.
+- Requires an explicit private view cache and immutable asset publication.
+- Updates Select, DatePicker, tables, navigation and interactive layouts to
+  their current shared contracts. See the migration guide for the 1.x changes.
+
 ## 1.1.0
 
 ### Added

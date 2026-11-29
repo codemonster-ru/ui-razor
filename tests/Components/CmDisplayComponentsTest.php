@@ -68,10 +68,22 @@ RAZOR);
         $this->engine()->render('unsafe');
     }
 
+    public function testThemeSwitchOwnsTheValidatedCookieName(): void
+    {
+        file_put_contents($this->root . '/views/theme.razor.php',
+            '<cm-theme-switch :model-value="null" :cookie-name="$name" data-cm-theme-cookie="ignored" />');
+        $html = $this->engine()->render('theme', ['name' => 'site-theme']);
+        self::assertStringContainsString('data-cm-theme-cookie="site-theme"', $html);
+        self::assertStringContainsString('value="system" checked', $html);
+        self::assertStringNotContainsString('ignored', $html);
+        $this->expectException(RazorException::class);
+        $this->engine()->render('theme', ['name' => 'invalid cookie']);
+    }
+
     private function engine(): RazorEngine
     {
         $components = new ComponentRegistry();
-        $components->register(new UiComponentProvider());
+        $components->register(\Codemonster\Ui\Tests\Support\TestProvider::create($this->root . '/components-cache'));
         return new RazorEngine(new DefaultLocator($this->root . '/views'), cachePath: $this->root . '/cache', components: $components);
     }
 

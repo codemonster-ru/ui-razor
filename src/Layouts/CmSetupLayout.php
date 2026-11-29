@@ -26,13 +26,18 @@ final class CmSetupLayout implements ComponentInterface
     public function render(ComponentRenderContext $context): RenderedHtml
     {
         $props = new PropBag($context->props());
-        $asidePosition = $props->oneOf('asidePosition', ['left', 'right'], 'right');
+        $asidePosition = $props->oneOf('asidePosition', ['left', 'right'], 'left');
         $titleProp = $props->nullableString('title');
         $descriptionProp = $props->nullableString('description');
-        $props->bool('keyboardNavigation', true);
+        $keyboard = $props->bool('keyboard-navigation', true);
+        $element = $props->oneOf('as', ['main', 'section', 'div'], 'main');
+        $fill = $props->bool('fill-viewport', true);
+        $surface = $props->bool('surface', true);
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-setup-layout')
+            ->addWhen(!$fill, 'cm-setup-layout--fit-content')
+            ->addWhen(!$surface, 'cm-setup-layout--plain')
             ->addWhen($asidePosition !== 'right', "cm-setup-layout--aside-{$asidePosition}")
             ->add($this->optionalString($attributes->get('class')))
             ->value();
@@ -42,6 +47,8 @@ final class CmSetupLayout implements ComponentInterface
 
         return RenderedHtml::fromTrustedString(rtrim($this->views->render('layouts.setup-layout', [
             'classes' => $classes,
+            'element' => $element,
+            'keyboard' => $keyboard,
             'title' => $title,
             'description' => $description,
             'hasHeader' => $title !== null || $description !== null,

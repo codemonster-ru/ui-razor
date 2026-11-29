@@ -3,4 +3,8 @@ parameters:
     paths:
         - src
         - tests
+    # The Framework is installed only in the clean consumer profile.
+    excludePaths:
+        analyse:
+            - tests/consumers/render.php
     tmpDir: .phpstan.cache

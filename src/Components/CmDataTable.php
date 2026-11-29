@@ -25,16 +25,24 @@ final readonly class CmDataTable implements ComponentInterface
         if (preg_match('/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/D', $id) !== 1) {
             throw new InvalidArgumentException('Component prop [id] must use lowercase kebab-case.');
         }
-        $columns = DataTableData::columns($props->array('columns'));
-        $rows = DataTableData::rows($props->array('rows'), $columns);
+        $rowKey = $props->nullableString('row-key');
+        $columns = DataTableData::columns($props->array('columns'), $rowKey !== null);
+        $rows = DataTableData::rows($props->array('rows'), $columns, $rowKey);
+        $sortMode = $props->oneOf('sorting-mode', ['manual', 'client'], 'manual');
+        $resizable = $props->bool('resizable-columns');
+        $widths = $props->array('column-widths', $props->array('default-column-widths'));
+        $resizeLabel = $props->string('resize-column-label-template', 'Resize {column} column');
         $visibleColumns = DataTableData::visibleColumns($props->nullableArray('visible-column-keys'), $columns);
         $caption = $props->string('caption');
+        $headers = $this->columnPresentation($visibleColumns, $widths, $resizable, $sortMode === 'client', $resizeLabel);
         $density = $props->oneOf('density', ['default', 'compact'], 'default');
         $striped = $props->bool('striped');
         $columnDividers = $props->bool('column-dividers');
         $stickyHeader = $props->bool('sticky-header');
         $selectable = $props->bool('selectable');
         $selected = DataTableData::selectedIds($props->array('selected-row-ids'), $rows);
+        $details = $context->hasSlot('expandedRow');
+        $expandedIds = DataTableData::selectedIds($props->array('expanded-row-keys', $props->array('default-expanded-row-keys')), $rows);
         $sort = DataTableData::sort($props->nullableArray('sort'), $columns);
         $page = $props->positiveInt('page', 1);
         $pageCount = $props->positiveInt('page-count', 1);
@@ -78,6 +86,7 @@ final readonly class CmDataTable implements ComponentInterface
         ));
         $renderRows = array_map(static fn (array $row): array => [
             ...$row, 'selected' => in_array($row['id'], $selected, true),
+            'expanded' => in_array($row['id'], $expandedIds, true),
         ], $rows);
         $selectableRows = array_filter($renderRows, static fn (array $row): bool => $row['selectable']);
         $selectedSelectableRows = array_filter($selectableRows, static fn (array $row): bool => $row['selected']);
@@ -88,8 +97,24 @@ final readonly class CmDataTable implements ComponentInterface
             ->add($this->className($attributes))->value();
         $stateText = $loading ? $loadingText : ($error ? $errorText : ($rows === [] ? $emptyText : null));
 
+        $pageSizeControl = $pageSizeOptions === [] ? null : (new CmSelect($this->views))->render(new ComponentRenderContext([
+            'id' => $id . '-page-size', 'size' => 'sm', 'value' => (string) $pageSize,
+            'options' => array_map(static fn (int $option): array => ['value' => (string) $option, 'label' => (string) $option], $pageSizeOptions),
+            'tabindex' => 0, 'data-cm-data-table-page-size-control' => '', 'teleport-to' => 'body',
+        ], []));
+        $icons = [];
+        $iconRenderer = new CmIcon($this->views);
+        foreach (['none' => 'sortNeutral', 'ascending' => 'sortAscending', 'descending' => 'sortDescending'] as $direction => $icon) {
+            $icons[] = $iconRenderer->render(new ComponentRenderContext(['icon' => $icon, 'data-cm-sort-icon' => $direction], []));
+        }
+        $expandIcon = $details ? $iconRenderer->render(new ComponentRenderContext(['icon' => 'chevronDown'], [])) : null;
+        $pagination = $context->hasSlot('pagination') ? $context->slot('pagination') : null;
+
         return RenderedHtml::fromTrustedString(rtrim($this->views->render('components.data-table', [
-            'id' => $id, 'columns' => $visibleColumns, 'rows' => $renderRows, 'caption' => $caption,
+            'id' => $id, 'columns' => $headers, 'rows' => $renderRows, 'caption' => $caption,
+            'sortIcons' => $icons, 'sortMode' => $sortMode, 'resizable' => $resizable,
+            'hasDetails' => $details, 'detailContent' => $context->slot('expandedRow'), 'expandIcon' => $expandIcon,
+            'pageSizeControl' => $pageSizeControl, 'pagination' => $pagination,
             'selectable' => $selectable, 'selected' => $selected, 'sort' => $sort, 'page' => $page,
             'pageCount' => $pageCount, 'paginationLabel' => $paginationLabel,
             'pageSize' => $pageSize, 'pageSizeOptions' => $pageSizeOptions, 'rowsPerPageLabel' => $rowsPerPageLabel,
@@ -105,11 +130,51 @@ final readonly class CmDataTable implements ComponentInterface
             'classes' => $classes, 'stateText' => $stateText,
             'selectableRowCount' => count($selectableRows),
             'selectedSelectableRowCount' => count($selectedSelectableRows),
-            'columnCount' => count($visibleColumns) + ($selectable ? 1 : 0),
+            'columnCount' => count($visibleColumns) + ($selectable ? 1 : 0) + ($details ? 1 : 0),
             'attributes' => $attributes->without(['class', 'id', 'data-cm-controller', 'data-cm-data-table-sort-key',
-                'data-cm-data-table-sort-direction', 'data-cm-data-table-page', 'data-cm-data-table-page-count',
+                'data-cm-data-table-sort-direction', 'data-cm-data-table-sort-mode', 'data-cm-data-table-page', 'data-cm-data-table-page-count',
                 'data-cm-data-table-page-size', 'data-cm-data-table-total-rows', 'data-cm-data-table-selected-count'])->render(),
         ]), "\r\n"));
+    }
+
+    /**
+     * @param list<array{key: string, header: string, sortable: bool, align: string, pin: ?string, min: ?string, max: ?string, resize: bool}> $visible
+     * @param array<mixed> $widths
+     * @return list<array{key: string, header: string, sortable: bool, attrs: string, resizeLabel: ?string}>
+     */
+    private function columnPresentation(array $visible, array $widths, bool $resizable, bool $clientSort, string $resizeLabel): array
+    {
+        $pins = ['start' => [], 'none' => [], 'end' => []];
+        foreach ($visible as $column) {
+            $pins[$column['pin'] ?? 'none'][] = $column;
+        }
+        $columns = [...$pins['start'], ...$pins['none'], ...$pins['end']];
+        $out = [];
+        foreach ($columns as $index => $column) {
+            $width = DataTableData::length($widths[$column['key']] ?? null);
+            $styles = [];
+            foreach (['inline-size' => $width, 'min-inline-size' => $column['min'], 'max-inline-size' => $column['max']] as $property => $value) {
+                if ($value !== null) {
+                    $styles[] = $property . ':' . $value;
+                }
+            }
+            $attr = (new AttributeBag([
+                'class' => $column['align'] === 'start' ? null : 'cm-data-table__cell--' . $column['align'],
+                'data-cm-data-table-column' => $resizable || $column['pin'] !== null || ($clientSort && $column['sortable']) ? $column['key'] : null,
+                'data-cm-data-table-pin' => $column['pin'],
+            ]))->render();
+            if ($styles !== []) {
+                $attr .= ' style="' . implode(';', $styles) . ';"';
+            }
+            $out[] = [
+                'key' => $column['key'], 'header' => $column['header'], 'sortable' => $column['sortable'],
+                'attrs' => $attr,
+                'resizeLabel' => $resizable && $column['resize'] && ($columns[$index + 1]['resize'] ?? false)
+                    ? strtr($resizeLabel, ['{column}' => $column['header']]) : null,
+            ];
+        }
+
+        return $out;
     }
 
     /** @param non-empty-list<string> $placeholders */

@@ -1,0 +1,9 @@
+/.cache/
+/node_modules/
+/vendor/
+/composer.lock
+/.phpunit.result.cache
+/.phpunit.cache/
+/playwright-report/
+/test-results/
+/.phpstan.cache/

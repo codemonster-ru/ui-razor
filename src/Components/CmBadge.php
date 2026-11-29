@@ -21,10 +21,13 @@ final class CmBadge implements ComponentInterface
     public function render(ComponentRenderContext $context): RenderedHtml
     {
         $props = new PropBag($context->props());
-        $tone = $props->oneOf('tone', ['neutral', 'primary', 'success', 'info', 'warning', 'help', 'danger', 'contrast'], 'neutral');
+        $tone = $props->oneOf('tone', ['neutral', 'primary', 'success', 'info', 'warning', 'warn', 'help', 'danger', 'contrast'], 'neutral');
+        $variant = $props->oneOf('variant', ['filled', 'outline'], 'filled');
+        $tone = $tone === 'warn' ? 'warning' : $tone;
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-badge')
+            ->addWhen($variant === 'outline', 'cm-badge--outline')
             ->addWhen($tone !== 'neutral', "cm-badge--{$tone}")
             ->add($this->className($attributes))
             ->value();

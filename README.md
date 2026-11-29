@@ -1,78 +1,104 @@
 # CodeMonster UI for Annabel Razor
 
-Composer adapter providing CodeMonster UI components and packaged frontend assets for Annabel
-Razor.
+Server-rendered CodeMonster UI components for standalone PHP, Annabel Framework,
+and applications using Annabel Razor. The package implements the `cm` catalog
+with shared markup, tokens, styles, icons, and optional Vanilla Runtime.
 
-[Releases on Packagist](https://packagist.org/packages/codemonster-ru/ui-razor).
+This checkout prepares UI Razor 2.0. For the published 1.x API, use the
+[v1.1.0 README](https://github.com/codemonster-ru/ui-razor/tree/v1.1.0).
+See [compatibility and release verification](docs/release.md) for evidence.
 
-## Requirements
+## Installation
 
-- PHP 8.2 or newer.
-- `codemonster-ru/razor` 2.1 or newer within the 2.x line.
+After a 2.x release is available:
 
-## Get started
-
-```bash
-composer require codemonster-ru/ui-razor:^1.1.0
+```shell
+composer require codemonster-ru/ui-razor:^2.0
 ```
 
-The package does not require Node.js in production.
+The package requires PHP 8.2 or later, Composer 2, Razor 2.1 and View 2.1.
+Node.js is used to build and verify the library. A PHP consumer installs the
+bundled CSS, icon and JavaScript artifacts through Composer.
 
-Register the CodeMonster UI provider during application bootstrap:
+## Standalone bootstrap
+
+Provision private, writable application and UI cache directories outside the
+document root, under non-replaceable parent directories. The PHP identity
+reads the trusted app and package view roots. Use a fresh cache directory for
+each release, and retain the previous directory only while its release is
+recoverable. The following code uses the application's already provisioned
+paths.
 
 ```php
 use Codemonster\Razor\Components\ComponentRegistry;
+use Codemonster\Razor\RazorEngine;
 use Codemonster\Ui\UiComponentProvider;
+use Codemonster\View\Locator\DefaultLocator;
 
 $components = new ComponentRegistry();
-$components->register(new UiComponentProvider());
+$components->register(UiComponentProvider::withCache($privateUiCache));
+
+$razor = new RazorEngine(
+    new DefaultLocator($trustedApplicationViews),
+    cachePath: $privateApplicationCache,
+    components: $components,
+);
+
+echo $razor->render('welcome', ['title' => 'Welcome']);
 ```
 
-The provider owns the `cm` prefix. Components are available through tags such as `<cm-button>`.
+```html
+<cm-container element="main">
+  <cm-card>
+    <razor-slot name="header"><h1>{{ $title }}</h1></razor-slot>
+    <cm-button href="/account">Continue</cm-button>
+  </cm-card>
+</cm-container>
+```
 
-Packaged frontend artifacts can be copied to an application public directory without Node.js:
+In Annabel Framework, inject the application `ComponentRegistry`
+into the application provider and register `UiComponentProvider` during
+provider registration. The Framework View service then uses the same registry
+for Razor. Use an explicit, independently scoped cache for the UI views.
+Applications that construct their own trusted package locator can use
+`new UiComponentProvider($packageViewEngine)`.
+
+## Assets
+
+Publish a complete immutable directory during deployment:
 
 ```php
 use Codemonster\Ui\Assets\AssetManifest;
 use Codemonster\Ui\Assets\AssetPublisher;
 
-$publisher = new AssetPublisher(AssetManifest::packaged());
-$publishedPaths = $publisher->publish(__DIR__ . '/public/vendor/codemonster-ui');
+(new AssetPublisher(AssetManifest::packaged()))->publish($publicReleaseAssetDirectory);
 ```
 
-Every file is declared by the package manifest and verified by SHA-256 before publication.
-The packaged `css/tokens/tokens.css` and `css/css/styles.css` entries are the complete stylesheet
-pair; keep their relative imported files together when serving them directly.
+Link `css/tokens/tokens.css` and `css/css/styles.css` in that order. Keep
+their relative imports and font files together. Optional utilities are at
+`css/utilities/utilities.css`. Interactive pages load an external module that
+imports `js/runtime.mjs` or the narrower `js/runtime-forms.mjs`.
+See [assets and runtime integration](docs/platform.md).
+
+## Component gallery
+
+```shell
+composer install
+npm run contracts
+php -S 127.0.0.1:8128 -t examples/gallery/public examples/gallery/public/index.php
+```
+
+Open [the local gallery](http://127.0.0.1:8128/). The gallery uses the shipped
+resources and renders all pinned states through Razor. Its separate forms
+and composition pages demonstrate progressive enhancement and native fallback.
 
 ## Documentation
 
-These guides link to the CodeMonster UI revision from which this package snapshot was split.
+- [Component reference](docs/components.md)
+- [Runtime, native forms, theming, CSP and assets](docs/platform.md)
+- [Migration from 1.x](docs/migration.md)
+- [Compatibility and release policy](docs/release.md)
+- [Canonical baseline](docs/baseline.md)
+- [Development](CONTRIBUTING.md)
 
-See the cross-platform [Button guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/button.md) for complete Vue and Annabel
-Razor usage.
-See the [Card guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/card.md) for nested default and named-slot composition.
-See the [form components guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/forms.md) for native submission, choice controls, and server rerender.
-See the [Accordion guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/accordion.md) for runtime installation and progressive enhancement.
-See the [display components guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/display.md) for the non-interactive display cohort.
-See the [navigation components guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/navigation.md) for Link, Breadcrumbs, and progressive enhancement.
-See the [overlay components guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/overlays.md) for server-rendered Dialog, Drawer, Popover, and Tooltip usage.
-See the [advanced input guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/advanced-inputs.md) for native form submission and CommandPalette enhancement.
-See the [Table and DataTable guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/data-tables.md) for trusted table composition and server-owned data requests.
-See the [layout primitives guide](https://github.com/codemonster-ru/ui/blob/5549b614256666fcd989b00ba1dd401111a70372/docs/components/layout-primitives.md) for trusted semantic
-composition with Container, Stack, Inline, Section, and Grid.
-
-## Development
-
-```bash
-composer install
-composer check
-```
-
-`composer check` runs PHPStan at maximum level followed by PHPUnit.
-
-Follow the [contribution guide](./CONTRIBUTING.md) to propose changes.
-Report vulnerabilities through the [security policy](./SECURITY.md).
-
-## License
-
-[MIT](./LICENSE)
+[MIT](LICENSE)

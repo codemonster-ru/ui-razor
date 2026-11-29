@@ -10,6 +10,7 @@ use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
 use Codemonster\Ui\Support\PropBag;
+use Codemonster\Ui\Support\Url;
 use Codemonster\View\EngineInterface;
 use InvalidArgumentException;
 
@@ -30,6 +31,9 @@ final class CmTableOfContents implements ComponentInterface
         $items = $this->normalizeItems($props->array('items'));
         $activeId = $props->nullableString('activeId');
         $variant = $props->oneOf('variant', ['default', 'pills'], 'default');
+        $label = $props->string('aria-label', 'Table of contents');
+        $offset = $props->nullableNonNegativeInt('scroll-offset');
+        $smooth = $props->bool('smooth');
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-table-of-contents')
@@ -40,9 +44,11 @@ final class CmTableOfContents implements ComponentInterface
         return RenderedHtml::fromTrustedString(rtrim($this->views->render('components.table-of-contents', [
             'items' => $items,
             'activeId' => $activeId,
-            'ariaLabel' => $props->string('ariaLabel', 'Table of contents'),
+            'ariaLabel' => $label,
             'classes' => $classes,
-            'attributes' => $attributes->without(['class', 'aria-label'])->render(),
+            'offset' => $offset,
+            'smooth' => $smooth,
+            'attributes' => $attributes->without(['class', 'aria-label', 'data-cm-controller', 'data-cm-toc-scroll-offset', 'data-cm-toc-smooth'])->render(),
         ]), "\r\n"));
     }
 
@@ -66,7 +72,7 @@ final class CmTableOfContents implements ComponentInterface
                 'id' => $item['id'],
                 'label' => $item['label'],
                 'level' => $this->resolveHeadingLevel($item['level'] ?? null),
-                'href' => is_string($href) && $href !== '' ? $href : '#' . $item['id'],
+                'href' => is_string($href) && $href !== '' ? Url::link($href) ?? '' : '#' . $item['id'],
             ];
         }
 

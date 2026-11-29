@@ -89,7 +89,7 @@ final class CmAccordion implements ComponentInterface
             }
 
             if (isset($ids[$value['id']])) {
-                throw new InvalidArgumentException("Component prop [items] contains duplicate id [{$value['id']}].");
+                throw new InvalidArgumentException('Component prop [items] contains a duplicate identifier.');
             }
 
             $ids[$value['id']] = true;

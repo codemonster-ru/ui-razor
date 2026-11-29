@@ -47,13 +47,13 @@ final class CmSwitch implements ComponentInterface
                 'aria-invalid' => $invalid ? 'true' : null,
             ]))->render(),
             'attributes' => $attributes->without([
-                'class', 'style', 'type', 'role', 'value', 'checked', 'disabled', 'required',
+                'class', 'style', 'data-cm-controller', 'type', 'role', 'value', 'checked', 'disabled', 'required',
                 'aria-checked', 'aria-invalid',
             ])->render(),
             'checked' => $checked,
             'value' => $value,
             'thumb' => $context->hasSlot('thumb') ? $context->slot('thumb') : '',
-            'content' => $context->hasSlot('default') ? $context->slot('default') : $label,
+            'content' => trim($context->slot('default')->value()) !== '' ? $context->slot('default') : $label,
         ]), "\r\n"));
     }
 

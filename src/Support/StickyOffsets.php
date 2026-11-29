@@ -15,8 +15,8 @@ final class StickyOffsets
 {
     public static function render(bool $hasHeader, bool $hasSubheader): string
     {
-        $header = $hasHeader ? 'var(--cm-layout-header-height)' : '0';
-        $subheader = $hasSubheader ? 'var(--cm-layout-subheader-height)' : '0';
+        $header = $hasHeader ? 'var(--cm-layout-header-height)' : '0px';
+        $subheader = $hasSubheader ? 'var(--cm-layout-subheader-height)' : '0px';
 
         return sprintf(
             '--cm-sticky-header-offset: %s; --cm-sticky-subheader-offset: %s; --cm-sticky-top-offset: calc(%s + %s);',

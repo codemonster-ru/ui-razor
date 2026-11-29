@@ -1,0 +1,56 @@
+{
+  "repository": "https://github.com/codemonster-ru/ui.git",
+  "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+  "componentCount": 60,
+  "htmlCaseCount": 178,
+  "packages": {
+    "@codemonster-ru/ui-css": {
+      "version": "2.0.2",
+      "integrity": "sha512-RfWBf5VKhKycyWs+/G5GdRW5Gpc/MUhChQbGdNe9XtfHMApqtTDr28mFkImGkeQ8OtnmTA/PKu0FEsPXo1mgRQ==",
+      "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+      "role": "distribution"
+    },
+    "@codemonster-ru/ui-tokens": {
+      "version": "2.0.2",
+      "integrity": "sha512-RMk6R2aESnDNR0Lcx+bHSmdHzaaJiAXWPjWZTHkXg4zOK2Cua9Lw6vh++9eLxMaD0huhryXcwmL0On3sFmGCQQ==",
+      "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+      "role": "distribution"
+    },
+    "@codemonster-ru/ui-runtime": {
+      "version": "2.0.2",
+      "integrity": "sha512-RZpjbhNBafO5jeJBxmmDdUziK77YbfjWfFuXyUn8yokd25f7BBM/Gm3h7Z5wCzR+S+HYBRGaKsJYeW/aNjg9oA==",
+      "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+      "role": "distribution"
+    },
+    "@codemonster-ru/ui-utilities": {
+      "version": "2.0.2",
+      "integrity": "sha512-951yUWp39BBHmpZt18jK8Zlx/eDlOSBBeeRySeVI0LCVKD7yCc4mF2xW1NLVxQykQ+VhRZ4WmwLQLIJ/m2DceA==",
+      "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+      "role": "distribution"
+    },
+    "@codemonster-ru/ui-icons": {
+      "version": "2.0.3",
+      "integrity": "sha512-VkfCDxs/z2s40JpBT/oAbEzlHcordngmJ6pqgsjfXansn6tbVOY3cITv5eUXtKutaulxXJbQFAfWU7lSsgIIRA==",
+      "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+      "role": "distribution"
+    },
+    "@codemonster-ru/ui-layouts": {
+      "version": "2.0.3",
+      "integrity": "sha512-AiAUnu6ZXfGaPIjbM977MxShZEqFOrwjFSdeTIcjbIBcZqTUZrwrGCt9gNxvtmm+pL2I4708hcEUsafPFUvUzA==",
+      "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+      "role": "reference"
+    },
+    "@codemonster-ru/ui-vue": {
+      "version": "2.0.2",
+      "integrity": "sha512-KaHN7k4WiPb5iE7SLEl89yv42ecIPwfjEaPWtw+4X7NJfP4NtZjaeoDs9XKqjsousS+B9mQKbEKjr93Ab9M60g==",
+      "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+      "role": "reference"
+    },
+    "@codemonster-ru/floater.js": {
+      "version": "1.0.12",
+      "integrity": "sha512-8kjasf6Jlwp2qM+hLeXwTQOCG3YhozORATOqSYjk5KdmtlVf/8yWaarw2tF/BdJ9VDSu6JbnJKNMfIg0NeZ6yg==",
+      "commit": "df1c88385e353cb034ee4dc32bf6b49af1b56421",
+      "role": "distribution"
+    }
+  }
+}

@@ -10,6 +10,7 @@ use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
 use Codemonster\Ui\Support\PropBag;
+use Codemonster\Ui\Support\Url;
 use Codemonster\View\EngineInterface;
 
 final class CmButton implements ComponentInterface
@@ -21,10 +22,11 @@ final class CmButton implements ComponentInterface
     public function render(ComponentRenderContext $context): RenderedHtml
     {
         $props = new PropBag($context->props());
-        $variant = $props->oneOf('variant', ['primary', 'secondary', 'danger', 'ghost'], 'primary');
+        $variant = $props->oneOf('variant', ['primary', 'secondary', 'success', 'info', 'warn', 'help', 'danger', 'contrast', 'ghost'], 'primary');
         $size = $props->oneOf('size', ['sm', 'md', 'lg'], 'md');
         $type = $props->oneOf('type', ['button', 'submit', 'reset'], 'button');
-        $href = $props->nullableString('href');
+        $href = Url::link($props->nullableString('href'));
+        $block = $props->bool('block');
         $disabled = $props->bool('disabled');
         $loading = $props->bool('loading');
         $isLink = $href !== null && $href !== '';
@@ -32,9 +34,11 @@ final class CmButton implements ComponentInterface
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-button', "cm-button--{$variant}", "cm-button--{$size}")
+            ->addWhen($block, 'cm-button--block')
             ->add($this->optionalString($attributes->get('class')))
             ->value();
-        $rootAttributes = $attributes->without(['class', 'role', 'aria-disabled', 'aria-busy'])->render();
+        $rootAttributes = $attributes->without(['class', 'role', 'aria-disabled', 'aria-busy', 'rel'])->render()
+            . (new AttributeBag(['rel' => $isLink ? Url::linkRel($attributes->text('target'), $attributes->text('rel')) : null]))->render();
         return RenderedHtml::fromTrustedString(
             $this->views->render('components.button', [
                 'classes' => $classes,

@@ -35,8 +35,9 @@ final class CmFieldTest extends TestCase
             . 'Display name<span class="cm-field__required" aria-hidden="true">*</span></label>'
             . '<div class="cm-field__control"><input id="profile-name"'
             . ' aria-describedby="profile-name-description profile-name-error"></div>'
+            . '<p class="cm-field__error" id="profile-name-error">Required.</p>'
             . '<p class="cm-field__description" id="profile-name-description">Shown publicly.</p>'
-            . '<p class="cm-field__error" id="profile-name-error">Required.</p></div>',
+            . '</div>',
             $this->field()->render($context)->value(),
         );
     }

@@ -51,6 +51,55 @@ final class AssetPublisherTest extends TestCase
         self::assertSame('.cm-test { color: red; }', file_get_contents($published[0]));
     }
 
+    public function testRejectsIncompleteOrMixedReleasesAndAllowsRollback(): void
+    {
+        $target = $this->root . '/release-a';
+        $manifest = [
+            'schemaVersion' => 1,
+            'artifacts' => [
+                'styles' => $this->asset('styles.css', 'new-styles'),
+                'tokens' => $this->asset('tokens.css', 'new-tokens'),
+            ],
+        ];
+        $manifestPath = $this->root . '/manifest.json';
+        file_put_contents($manifestPath, json_encode($manifest, JSON_THROW_ON_ERROR));
+        $publisher = new AssetPublisher(AssetManifest::load($manifestPath));
+        $paths = $publisher->publish($target);
+        self::assertSame($paths, $publisher->publish($target));
+        self::assertFileEquals($this->root . '/styles.css', $paths[0]);
+
+        file_put_contents($this->root . '/tokens.css', 'incomplete release');
+        $broken = $this->root . '/release-b';
+        try {
+            $publisher->publish($broken);
+            self::fail('Expected a failed integrity check.');
+        } catch (RuntimeException) {
+            self::assertDirectoryDoesNotExist($broken);
+            self::assertSame('new-tokens', file_get_contents($paths[1]));
+        }
+
+        $manifest['artifacts']['tokens'] = $this->asset('tokens.css', 'newer-tokens');
+        file_put_contents($manifestPath, json_encode($manifest, JSON_THROW_ON_ERROR));
+        $next = new AssetPublisher(AssetManifest::load($manifestPath));
+        self::assertSame('newer-tokens', file_get_contents($next->publish($broken)[1]));
+        try {
+            $next->publish($target);
+            self::fail('Expected the active directory to stay immutable.');
+        } catch (RuntimeException) {
+            self::assertSame('new-tokens', file_get_contents($paths[1]));
+        }
+    }
+
+    /** @return array{path: string, mediaType: string, sha256: string, source: array{package: string, version: string, export: string}} */
+    private function asset(string $path, string $content): array
+    {
+        file_put_contents($this->root . '/' . $path, $content);
+        return [
+            'path' => $path, 'mediaType' => 'text/css', 'sha256' => hash('sha256', $content),
+            'source' => ['package' => '@codemonster-ru/ui-css', 'version' => '2.0.2', 'export' => './' . $path],
+        ];
+    }
+
     public function testRejectsNonStringIntegrityMetadata(): void
     {
         $manifest = [

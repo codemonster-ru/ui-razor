@@ -44,16 +44,26 @@ final readonly class AssetManifest
         /** @var array<mixed, mixed> $artifacts */
         $artifacts = $manifest['artifacts'];
 
+        $paths = [];
         foreach ($artifacts as $name => $artifact) {
             if (!is_string($name) || !is_array($artifact)) {
                 throw new RuntimeException('UI asset manifest contains an invalid artifact entry.');
             }
 
             self::validateArtifact($name, $artifact);
+            $path = $artifact['path'];
+            if (isset($paths[$path])) {
+                throw new RuntimeException('UI asset manifest contains duplicate destination paths.');
+            }
+            $paths[$path] = true;
         }
 
         /** @var array<string, array{path: string, mediaType: string, sha256: string, source: array{package: string, version: string, export: string}}> $artifacts */
-        return new self(dirname($manifestPath), $artifacts);
+        $directory = realpath(dirname($manifestPath));
+        if ($directory === false || $artifacts === []) {
+            throw new RuntimeException('UI asset manifest must declare at least one artifact.');
+        }
+        return new self($directory, $artifacts);
     }
 
     /**
@@ -79,21 +89,24 @@ final readonly class AssetManifest
     {
         $path = $this->sourcePath($name);
         $expected = $this->artifacts[$name]['sha256'];
-        $actual = is_file($path) ? hash_file('sha256', $path) : false;
+        $actual = realpath($path) === $path && is_file($path) ? hash_file('sha256', $path) : false;
 
         if ($actual === false || !hash_equals($expected, $actual)) {
             throw new RuntimeException("UI asset [{$name}] failed SHA-256 verification.");
         }
     }
 
-    /** @param array<mixed> $artifact */
+    /**
+     * @param array<mixed> $artifact
+     * @phpstan-assert array{path: string, mediaType: string, sha256: string, source: array{package: string, version: string, export: string}} $artifact
+     */
     private static function validateArtifact(string $name, array $artifact): void
     {
         $path = $artifact['path'] ?? null;
         $sha256 = $artifact['sha256'] ?? null;
         $source = $artifact['source'] ?? null;
 
-        if (!is_string($path) || $path === '' || str_starts_with($path, '/') || str_contains($path, '..')) {
+        if (!is_string($path) || preg_match('~^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*(?:/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)*$~D', $path) !== 1) {
             throw new RuntimeException("UI asset [{$name}] has an unsafe relative path.");
         }
 
