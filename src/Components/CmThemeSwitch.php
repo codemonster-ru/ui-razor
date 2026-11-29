@@ -29,7 +29,11 @@ final class CmThemeSwitch implements ComponentInterface
     public function render(ComponentRenderContext $context): RenderedHtml
     {
         $props = new PropBag($context->props());
-        $mode = Theme::normalizeMode($props->string('modelValue', Theme::SYSTEM));
+        $mode = Theme::normalizeMode($props->nullableString('model-value'));
+        $cookieName = $props->string('cookie-name', Theme::COOKIE);
+        if (preg_match('/^[!#$%&\'*+.^_`|~0-9A-Za-z-]+$/D', $cookieName) !== 1) {
+            throw new \InvalidArgumentException('ThemeSwitch cookie-name must be a valid cookie name.');
+        }
         $name = $props->string('name', 'cm-theme');
         $legend = $props->string('legend', 'Theme');
         $options = $this->options($props->array('options', []), $mode);
@@ -41,7 +45,8 @@ final class CmThemeSwitch implements ComponentInterface
 
         return RenderedHtml::fromTrustedString(rtrim($this->views->render('components.theme-switch', [
             'classes' => $classes,
-            'attributes' => $attributes->without(['class'])->render(),
+            'attributes' => $attributes->without(['class', 'data-cm-theme-cookie'])->render(),
+            'cookieName' => $cookieName === Theme::COOKIE ? null : $cookieName,
             'legend' => $legend,
             'name' => $name,
             'options' => $options,

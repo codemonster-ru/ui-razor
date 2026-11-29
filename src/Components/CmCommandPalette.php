@@ -9,6 +9,7 @@ use Codemonster\Razor\Components\Contracts\ComponentInterface;
 use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
+use Codemonster\Ui\Support\CssValue;
 use Codemonster\Ui\Support\CommandPaletteItems;
 use Codemonster\Ui\Support\PropBag;
 use Codemonster\View\EngineInterface;
@@ -24,8 +25,23 @@ final class CmCommandPalette implements ComponentInterface
         $id = $props->string('id');
         $title = $props->string('title');
         $commands = CommandPaletteItems::normalize($props->array('commands'));
-        $open = $props->bool('open');
-        $query = $props->string('query');
+        $open = $props->bool('open', $props->bool('default-open'));
+        $query = $props->string('query', $props->string('default-query'));
+        $filter = $props->bool('filter', true);
+        $autoActivate = $props->bool('auto-activate', true);
+        $closeOnSelect = $props->bool('close-on-select', true);
+        $closeOnOverlay = $props->bool('close-on-overlay-click', true);
+        $closeOnEscape = $props->bool('close-on-escape', true);
+        $dividers = $props->bool('dividers', true);
+        $maxHeight = $props->stringOrNumber('max-height');
+        $policy = (new AttributeBag([
+            'data-cm-command-palette-dividers' => $dividers ? null : 'false',
+            'data-cm-command-palette-filter' => $filter ? null : 'false',
+            'data-cm-command-palette-auto-activate' => $autoActivate ? null : 'false',
+            'data-cm-command-palette-close-on-select' => $closeOnSelect ? null : 'false',
+            'data-cm-command-palette-close-on-overlay-click' => $closeOnOverlay ? null : 'false',
+            'data-cm-command-palette-close-on-escape' => $closeOnEscape ? null : 'false',
+        ]))->render();
         $loading = $props->bool('loading');
         $placeholder = $props->string('placeholder', 'Search commands');
         $loadingText = $props->string('loading-text', 'Loading commands…');
@@ -41,8 +57,8 @@ final class CmCommandPalette implements ComponentInterface
         $renderCommands = [];
         foreach ($commands as $command) {
             $haystack = $command['label'] . ' ' . ($command['keywords'] ?? '');
-            $visible = !$loading && (trim($query) === '' || preg_match('/' . preg_quote(trim($query), '/') . '/iu', $haystack) === 1);
-            $active = $visible && !$command['disabled'] && !$activeAssigned;
+            $visible = !$loading && (!$filter || trim($query) === '' || preg_match('/' . preg_quote(trim($query), '/') . '/iu', $haystack) === 1);
+            $active = $autoActivate && $visible && !$command['disabled'] && !$activeAssigned;
             $activeAssigned = $activeAssigned || $active;
             $visibleCount += $visible ? 1 : 0;
             $slot = $this->commandSlotName($command['id']);
@@ -69,8 +85,12 @@ final class CmCommandPalette implements ComponentInterface
             'idle' => !$loading && trim($query) === '' && $commands === [],
             'empty' => !$loading && trim($query) !== '' && $visibleCount === 0,
             'classes' => $classes,
+            'policy' => $policy,
+            'maxHeight' => $maxHeight === null ? null : CssValue::length($maxHeight),
             'attributes' => $attributes->without([
-                'class', 'id', 'open', 'aria-labelledby', 'data-cm-controller',
+                'class', 'id', 'open', 'style', 'aria-labelledby', 'data-cm-controller',
+                'data-cm-command-palette-dividers', 'data-cm-command-palette-filter', 'data-cm-command-palette-auto-activate',
+                'data-cm-command-palette-close-on-select', 'data-cm-command-palette-close-on-overlay-click', 'data-cm-command-palette-close-on-escape',
                 'data-cm-command-palette-state', 'data-cm-command-palette-loading',
             ])->render(),
         ]), "\r\n"));

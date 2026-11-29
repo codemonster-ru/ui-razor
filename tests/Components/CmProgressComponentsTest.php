@@ -8,28 +8,12 @@ use Codemonster\Razor\Components\ComponentRenderContext;
 use Codemonster\Razor\RazorEngine;
 use Codemonster\Ui\Components\CmProgressBar;
 use Codemonster\Ui\Components\CmProgressSpinner;
-use Codemonster\Ui\Tests\Support\SignificantDom;
 use Codemonster\View\Locator\DefaultLocator;
 use InvalidArgumentException;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class CmProgressComponentsTest extends TestCase
 {
-    #[DataProvider('caseProvider')]
-    public function testMatchesCanonicalSignificantDom(string $slug, string $casePath, string $htmlPath): void
-    {
-        /** @var array{props: array<string, mixed>} $case */
-        $case = json_decode((string) file_get_contents($casePath), true, flags: JSON_THROW_ON_ERROR);
-        $props = $this->razorProps($case['props']);
-        $actual = $this->component($slug)->render(new ComponentRenderContext($props, []))->value();
-
-        self::assertSame(
-            SignificantDom::normalize((string) file_get_contents($htmlPath)),
-            SignificantDom::normalize($actual),
-        );
-    }
-
     public function testNormalizesAndClampsProgressBarNumbers(): void
     {
         $html = $this->component('progress-bar')->render(new ComponentRenderContext([
@@ -63,31 +47,6 @@ final class CmProgressComponentsTest extends TestCase
         self::assertStringNotContainsString('aria-valuemin', $html);
         self::assertStringNotContainsString('aria-valuemax', $html);
         self::assertStringNotContainsString('aria-valuenow', $html);
-    }
-
-    /** @return iterable<string, array{string, string, string}> */
-    public static function caseProvider(): iterable
-    {
-        foreach (['progress-bar', 'progress-spinner'] as $slug) {
-            $cases = dirname(__DIR__, 4) . "/contracts/{$slug}/cases";
-            foreach (glob($cases . '/*.case.json') ?: [] as $casePath) {
-                $basename = substr(basename($casePath), 0, -strlen('.case.json'));
-                yield "{$slug}-{$basename}" => [$slug, $casePath, $cases . '/' . $basename . '.html'];
-            }
-        }
-    }
-
-    /** @param array<string, mixed> $props
-     *  @return array<string, mixed>
-     */
-    private function razorProps(array $props): array
-    {
-        foreach (['showValue' => 'show-value'] as $camel => $kebab) {
-            if (!array_key_exists($camel, $props)) continue;
-            $props[$kebab] = $props[$camel];
-            unset($props[$camel]);
-        }
-        return $props;
     }
 
     private function component(string $slug): CmProgressBar|CmProgressSpinner

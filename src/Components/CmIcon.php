@@ -10,6 +10,7 @@ use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
 use Codemonster\Ui\Support\Icons;
+use Codemonster\Ui\Support\CssValue;
 use Codemonster\Ui\Support\PropBag;
 use Codemonster\View\EngineInterface;
 use InvalidArgumentException;
@@ -27,24 +28,30 @@ final class CmIcon implements ComponentInterface
         $name = $props->string('icon', '');
         $family = $props->oneOf('family', ['classic', 'duotone'], 'classic');
         $variant = $props->oneOf('variant', ['solid', 'regular', 'light', 'thin'], 'regular');
-        $label = $props->nullableString('label');
+        $label = $props->nullableString('label', $props->nullableString('aria-label'));
+        $size = $props->stringOrNumber('size');
+        $spin = $props->bool('spin');
+        $sizeStyle = is_string($size) && preg_match('/^var\(--cm-icon-size-(?:sm|md|lg)\)$/D', $size) === 1
+            ? $size : ($size === null ? null : CssValue::length($size));
         $attributes = new AttributeBag($props->remaining());
 
         $rendering = Icons::resolve($name, $family, $variant);
         if ($rendering === null) {
-            throw new InvalidArgumentException("Unknown icon [{$name}].");
+            throw new InvalidArgumentException('Unknown icon name.');
         }
 
         $classes = (new ClassBuilder())
             ->add('cm-icon')
             ->add("cm-icon--{$variant}")
             ->add("cm-icon--{$family}")
+            ->addWhen($spin, 'cm-icon--spin')
             ->add($this->optionalString($attributes->get('class')))
             ->value();
 
         return RenderedHtml::fromTrustedString(rtrim($this->views->render('components.icon', [
-            'attributes' => $attributes->without(['class'])->render(),
-            'body' => $rendering['body'],
+            'attributes' => $attributes->without(['class', 'style', 'role', 'aria-label', 'aria-hidden', 'focusable', 'viewbox'])->render(),
+            'style' => $sizeStyle === null ? null : '--cm-icon-size:' . $sizeStyle . ';',
+            'body' => Icons::scopeBody($rendering['body'], $attributes->text('id')),
             'classes' => $classes,
             'label' => $label,
             'viewBox' => $rendering['viewBox'],

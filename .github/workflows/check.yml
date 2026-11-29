@@ -1,0 +1,105 @@
+name: Check UI Razor
+
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+        dependencies: [lowest, highest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, intl, mbstring
+          coverage: none
+          tools: composer:v2
+      - run: npm run contracts
+      - name: Resolve Composer dependencies
+        env:
+          DEPENDENCIES: ${{ matrix.dependencies }}
+        run: |
+          composer validate --strict --no-check-lock
+          if test "$DEPENDENCIES" = lowest; then
+            composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
+          else
+            composer update --prefer-stable --no-interaction --no-progress
+          fi
+          composer audit --locked
+      - run: composer check
+      - run: find src tests -name '*.php' -print0 | xargs -0 -n 1 php -l
+
+  assets-and-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check patch formatting
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if test -z "$BASE_SHA" || test "$BASE_SHA" = 0000000000000000000000000000000000000000; then
+            BASE_SHA=$(git rev-parse HEAD^)
+          fi
+          git diff --check "$BASE_SHA" HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, intl, mbstring
+          coverage: none
+          tools: composer:v2
+      - run: npm ci --ignore-scripts
+      - run: npm audit
+      - run: composer install --no-interaction --prefer-dist
+      - run: npm run contracts
+      - name: Rebuild and verify the checked-in distribution
+        run: |
+          npm run assets
+          npm run reference
+          git diff --exit-code -- resources/assets docs/components.md
+          test -z "$(git ls-files --others --exclude-standard -- resources/assets docs/components.md)"
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
+      - run: npm run test:behavior
+      - run: npm run test:csp
+      - run: npm run test:visual
+      - name: Check repeatable Composer distribution
+        run: |
+          python3 scripts/package-candidate.py .cache/candidate-a.zip
+          npm run assets
+          python3 scripts/package-candidate.py .cache/candidate-b.zip
+          cmp .cache/candidate-a.zip .cache/candidate-b.zip
+          git archive --format=tar --prefix=ui-razor/ -o .cache/git-dist.tar HEAD
+          python3 scripts/verify-dist.py .cache/candidate-a.zip .cache/git-dist.tar
+          bash scripts/check-consumers.sh .cache/candidate-a.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-verification
+          path: |
+            .cache/browser-results.json
+            .cache/visual-results.json
+            .cache/behavior-results.json
+            .cache/csp-results.json
+            .cache/candidate-a.zip
+            .cache/parity-evidence
+            test-results

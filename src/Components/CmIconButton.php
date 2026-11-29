@@ -25,7 +25,7 @@ final class CmIconButton implements ComponentInterface
             throw new InvalidArgumentException('Component prop [label] must be a non-empty string.');
         }
 
-        $variant = $props->oneOf('variant', ['primary', 'secondary', 'danger', 'ghost'], 'ghost');
+        $variant = $props->oneOf('variant', ['primary', 'secondary', 'success', 'info', 'warn', 'help', 'danger', 'contrast', 'ghost'], 'ghost');
         $size = $props->oneOf('size', ['sm', 'md', 'lg'], 'md');
         $type = $props->oneOf('type', ['button', 'submit', 'reset'], 'button');
         $disabled = $props->bool('disabled');

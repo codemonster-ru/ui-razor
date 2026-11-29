@@ -1,0 +1,17 @@
+# The package manifest verifies the exact bytes of the generated distribution.
+resources/assets/** -text
+resources/assets/licenses/floater.js.txt -diff whitespace=cr-at-eol
+
+# Keep the GitHub Composer dist aligned with the verified production archive.
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/contracts export-ignore
+/examples export-ignore
+/scripts export-ignore
+/tests export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/playwright.config.mjs export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore

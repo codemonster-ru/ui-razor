@@ -27,9 +27,10 @@ final class CmStepper implements ComponentInterface
     {
         $props = new PropBag($context->props());
         $items = $this->normalizeItems($props->array('items'));
-        $active = $this->resolveActiveValue($items, $props->nullableString('value'));
+        $active = $this->resolveActiveValue($items, $props->nullableString('value', $props->nullableString('model-value', $props->nullableString('default-value'))));
         $orientation = $props->oneOf('orientation', ['horizontal', 'vertical'], 'horizontal');
-        $contentPosition = $props->oneOf('contentPosition', ['bottom', 'inline'], 'bottom');
+        $contentPosition = $props->oneOf('contentPosition', ['bottom', 'above', 'start', 'end', 'inline'], 'bottom');
+        $label = $props->string('aria-label', 'Progress');
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-stepper')
@@ -53,7 +54,7 @@ final class CmStepper implements ComponentInterface
                 $items,
                 array_keys($items),
             ),
-            'ariaLabel' => $props->string('ariaLabel', 'Progress'),
+            'ariaLabel' => $label,
             'classes' => $classes,
             'style' => implode('; ', $styles),
             'attributes' => $attributes->without(['class', 'style', 'aria-label', 'data-cm-controller'])->render(),

@@ -1,604 +1,2158 @@
 {
   "schemaVersion": 1,
+  "upstream": {
+    "repository": "https://github.com/codemonster-ru/ui.git",
+    "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+    "packages": {
+      "@codemonster-ru/ui-css": {
+        "version": "2.0.2",
+        "integrity": "sha512-RfWBf5VKhKycyWs+/G5GdRW5Gpc/MUhChQbGdNe9XtfHMApqtTDr28mFkImGkeQ8OtnmTA/PKu0FEsPXo1mgRQ==",
+        "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+        "role": "distribution"
+      },
+      "@codemonster-ru/ui-tokens": {
+        "version": "2.0.2",
+        "integrity": "sha512-RMk6R2aESnDNR0Lcx+bHSmdHzaaJiAXWPjWZTHkXg4zOK2Cua9Lw6vh++9eLxMaD0huhryXcwmL0On3sFmGCQQ==",
+        "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+        "role": "distribution"
+      },
+      "@codemonster-ru/ui-runtime": {
+        "version": "2.0.2",
+        "integrity": "sha512-RZpjbhNBafO5jeJBxmmDdUziK77YbfjWfFuXyUn8yokd25f7BBM/Gm3h7Z5wCzR+S+HYBRGaKsJYeW/aNjg9oA==",
+        "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+        "role": "distribution"
+      },
+      "@codemonster-ru/ui-utilities": {
+        "version": "2.0.2",
+        "integrity": "sha512-951yUWp39BBHmpZt18jK8Zlx/eDlOSBBeeRySeVI0LCVKD7yCc4mF2xW1NLVxQykQ+VhRZ4WmwLQLIJ/m2DceA==",
+        "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+        "role": "distribution"
+      },
+      "@codemonster-ru/ui-icons": {
+        "version": "2.0.3",
+        "integrity": "sha512-VkfCDxs/z2s40JpBT/oAbEzlHcordngmJ6pqgsjfXansn6tbVOY3cITv5eUXtKutaulxXJbQFAfWU7lSsgIIRA==",
+        "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+        "role": "distribution"
+      },
+      "@codemonster-ru/ui-layouts": {
+        "version": "2.0.3",
+        "integrity": "sha512-AiAUnu6ZXfGaPIjbM977MxShZEqFOrwjFSdeTIcjbIBcZqTUZrwrGCt9gNxvtmm+pL2I4708hcEUsafPFUvUzA==",
+        "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+        "role": "reference"
+      },
+      "@codemonster-ru/ui-vue": {
+        "version": "2.0.2",
+        "integrity": "sha512-KaHN7k4WiPb5iE7SLEl89yv42ecIPwfjEaPWtw+4X7NJfP4NtZjaeoDs9XKqjsousS+B9mQKbEKjr93Ab9M60g==",
+        "commit": "492a5d7eee84ebe1b4547f9c9882fd619a44c69e",
+        "role": "reference"
+      },
+      "@codemonster-ru/floater.js": {
+        "version": "1.0.12",
+        "integrity": "sha512-8kjasf6Jlwp2qM+hLeXwTQOCG3YhozORATOqSYjk5KdmtlVf/8yWaarw2tF/BdJ9VDSu6JbnJKNMfIg0NeZ6yg==",
+        "commit": "df1c88385e353cb034ee4dc32bf6b49af1b56421",
+        "role": "distribution"
+      }
+    }
+  },
   "artifacts": {
-    "tokens:breakpoints.css": {
+    "css/css/components/accordion.css": {
+      "path": "css/css/components/accordion.css",
+      "mediaType": "text/css",
+      "sha256": "fe5cc7637fe56e1deadd8c92b8aae32a11b9b3e1428222a606ee258816d31455",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/accordion.css"
+      }
+    },
+    "css/css/components/admin-layout.css": {
+      "path": "css/css/components/admin-layout.css",
+      "mediaType": "text/css",
+      "sha256": "89fb2beccbd4709ef1b638c185f9d4fb35229eb796828f4900c7646d1f375662",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/admin-layout.css"
+      }
+    },
+    "css/css/components/admin-shell.css": {
+      "path": "css/css/components/admin-shell.css",
+      "mediaType": "text/css",
+      "sha256": "daa950c48a0093668dd5cf05708847844112bb580dba663b41191e64a913cef6",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/admin-shell.css"
+      }
+    },
+    "css/css/components/alert.css": {
+      "path": "css/css/components/alert.css",
+      "mediaType": "text/css",
+      "sha256": "7e8e6b60e31db85f7a13deb9f7aa513525147f60a7af61e30687b844a1b160b5",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/alert.css"
+      }
+    },
+    "css/css/components/app-shell.css": {
+      "path": "css/css/components/app-shell.css",
+      "mediaType": "text/css",
+      "sha256": "064b821e69f12c824465f8fc7e7c24a025e8d6462ab236e012dc4e75fc9e55eb",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/app-shell.css"
+      }
+    },
+    "css/css/components/avatar.css": {
+      "path": "css/css/components/avatar.css",
+      "mediaType": "text/css",
+      "sha256": "0f4ffb8dfdb38b54707e6acbf37bc72549c45df4f3250fd621ed228bb24967e1",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/avatar.css"
+      }
+    },
+    "css/css/components/badge.css": {
+      "path": "css/css/components/badge.css",
+      "mediaType": "text/css",
+      "sha256": "307f569e6eb549500382f1363786a278fb8f33ef3f264ff94310c7491af2098f",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/badge.css"
+      }
+    },
+    "css/css/components/breadcrumbs.css": {
+      "path": "css/css/components/breadcrumbs.css",
+      "mediaType": "text/css",
+      "sha256": "8f9c371a13c418f058fb96952b4bfd736fcc9aa4e66204b23724cfdde5ce2133",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/breadcrumbs.css"
+      }
+    },
+    "css/css/components/button.css": {
+      "path": "css/css/components/button.css",
+      "mediaType": "text/css",
+      "sha256": "a5188af779d6b69318cb984f0f5682a8e85117c198bb8049f9e49f5851575184",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/button.css"
+      }
+    },
+    "css/css/components/card.css": {
+      "path": "css/css/components/card.css",
+      "mediaType": "text/css",
+      "sha256": "e760dc7583145098af5920354eedb6285dfdc220548235ed099453f3fc3942bf",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/card.css"
+      }
+    },
+    "css/css/components/checkbox.css": {
+      "path": "css/css/components/checkbox.css",
+      "mediaType": "text/css",
+      "sha256": "b82f6e4ddabaa542cf02833fd4eac447c73009e022226af3e3dbc0523a325743",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/checkbox.css"
+      }
+    },
+    "css/css/components/column-chooser.css": {
+      "path": "css/css/components/column-chooser.css",
+      "mediaType": "text/css",
+      "sha256": "5a6ebf8ebce938133cea671242eccc8916e4798eedf3cbd928c51dec80601c03",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/column-chooser.css"
+      }
+    },
+    "css/css/components/command-palette.css": {
+      "path": "css/css/components/command-palette.css",
+      "mediaType": "text/css",
+      "sha256": "8db80d18f0da01fc8d7193f03d2ed62d63cf4994ae945897e93e98a742e885da",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/command-palette.css"
+      }
+    },
+    "css/css/components/confirm-dialog.css": {
+      "path": "css/css/components/confirm-dialog.css",
+      "mediaType": "text/css",
+      "sha256": "3f1d174bf58611927713f555196e8412c65a509eeacda45a990773b79ca31b44",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/confirm-dialog.css"
+      }
+    },
+    "css/css/components/container.css": {
+      "path": "css/css/components/container.css",
+      "mediaType": "text/css",
+      "sha256": "b18915f71af5735b8e74330184171152d80a82f3fef03bf5dce092b8be3492bc",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/container.css"
+      }
+    },
+    "css/css/components/data-table.css": {
+      "path": "css/css/components/data-table.css",
+      "mediaType": "text/css",
+      "sha256": "6457340b140aef4f4ef90256b338284db2d93269b2545ddd9addc80a9a184b5c",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/data-table.css"
+      }
+    },
+    "css/css/components/date-picker.css": {
+      "path": "css/css/components/date-picker.css",
+      "mediaType": "text/css",
+      "sha256": "5d8fa23ce2dfeb149eda478317fa2c2d893df3cdd67a213617a05092715b113d",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/date-picker.css"
+      }
+    },
+    "css/css/components/dialog.css": {
+      "path": "css/css/components/dialog.css",
+      "mediaType": "text/css",
+      "sha256": "74fd29f210e8531125e713faadecd4b74a131babf38040823cc8ba8a643ba258",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/dialog.css"
+      }
+    },
+    "css/css/components/divider.css": {
+      "path": "css/css/components/divider.css",
+      "mediaType": "text/css",
+      "sha256": "9cb2733df4ad342d459a1d8ea3b46417e15298970fab98398a9f921778c46653",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/divider.css"
+      }
+    },
+    "css/css/components/document-layout.css": {
+      "path": "css/css/components/document-layout.css",
+      "mediaType": "text/css",
+      "sha256": "d23f08aaa4f1e5e4da55f26393ed124ab7f121d0ef979eef74c0069ceafb14b7",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/document-layout.css"
+      }
+    },
+    "css/css/components/drawer.css": {
+      "path": "css/css/components/drawer.css",
+      "mediaType": "text/css",
+      "sha256": "ac9e4745cea32cff7aa3b24e334cf9bd9eea2d62910099d2713739437ea3048b",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/drawer.css"
+      }
+    },
+    "css/css/components/dropdown.css": {
+      "path": "css/css/components/dropdown.css",
+      "mediaType": "text/css",
+      "sha256": "23854f51ac6c32d38dac4ba610bc2c89b9858a4ca35ad8990b34eca8a8ae70e0",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/dropdown.css"
+      }
+    },
+    "css/css/components/field.css": {
+      "path": "css/css/components/field.css",
+      "mediaType": "text/css",
+      "sha256": "ee58b91ea6b0668392424ee1c8f3a532eac9ecd3617fbddb12032301d6228c8e",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/field.css"
+      }
+    },
+    "css/css/components/fieldset.css": {
+      "path": "css/css/components/fieldset.css",
+      "mediaType": "text/css",
+      "sha256": "7b924980ce73b5b7cd811cd5a73df2d561598ddfcca334794ed429e31b2ef134",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/fieldset.css"
+      }
+    },
+    "css/css/components/form-layout.css": {
+      "path": "css/css/components/form-layout.css",
+      "mediaType": "text/css",
+      "sha256": "0add8e4bd0544442ce79fe76100b274b84c42fc90c3215190294b4b61fb6a82b",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/form-layout.css"
+      }
+    },
+    "css/css/components/grid.css": {
+      "path": "css/css/components/grid.css",
+      "mediaType": "text/css",
+      "sha256": "c166e6eac5e4ea7c33d0cfe4c5d33194ae92364cc056c0c6652fbb998b11686d",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/grid.css"
+      }
+    },
+    "css/css/components/group-box.css": {
+      "path": "css/css/components/group-box.css",
+      "mediaType": "text/css",
+      "sha256": "8f7e3a9c4e6f67c549bd83b5f0d395c6e350d1e85182f26d05733ceb112352ec",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/group-box.css"
+      }
+    },
+    "css/css/components/icon-button.css": {
+      "path": "css/css/components/icon-button.css",
+      "mediaType": "text/css",
+      "sha256": "7aa56a4c75c1bdaa562ea6b6e68574a2a6e549745e9da016474d0a066de9df99",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/icon-button.css"
+      }
+    },
+    "css/css/components/icon.css": {
+      "path": "css/css/components/icon.css",
+      "mediaType": "text/css",
+      "sha256": "f4686dbed0ebd592e4e3cb140bfb40c1a47308349de87b31ec35c3b2e91b83cb",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/icon.css"
+      }
+    },
+    "css/css/components/inline.css": {
+      "path": "css/css/components/inline.css",
+      "mediaType": "text/css",
+      "sha256": "b6f85842cc23b6ca0f331a21d700c3f4916b5332168d8e1d70f34e608a7799c1",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/inline.css"
+      }
+    },
+    "css/css/components/input.css": {
+      "path": "css/css/components/input.css",
+      "mediaType": "text/css",
+      "sha256": "0923591c6b99f7ca84c9f8fb88b3adca9fa0b14239299d5110d6bcd7b5cce0d3",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/input.css"
+      }
+    },
+    "css/css/components/layout-areas.css": {
+      "path": "css/css/components/layout-areas.css",
+      "mediaType": "text/css",
+      "sha256": "e5fe21ea95df5b3f7c0f9b4e1f207ea789c76e7dcb84f820df0e09b5c23549cf",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/layout-areas.css"
+      }
+    },
+    "css/css/components/link.css": {
+      "path": "css/css/components/link.css",
+      "mediaType": "text/css",
+      "sha256": "90ced2894826ef8c1401a86507922469f22d871951f6f0c0163923b061817ab3",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/link.css"
+      }
+    },
+    "css/css/components/menu-bar.css": {
+      "path": "css/css/components/menu-bar.css",
+      "mediaType": "text/css",
+      "sha256": "cf370062cb5292c17aecd856ff8f89334d3bec8816f38452d3f6d39132c623f6",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/menu-bar.css"
+      }
+    },
+    "css/css/components/menu.css": {
+      "path": "css/css/components/menu.css",
+      "mediaType": "text/css",
+      "sha256": "e31989bd8c1c60885375fd00c9947263dc918b933d4f45d5480e0e4b6806e9b0",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/menu.css"
+      }
+    },
+    "css/css/components/nav-menu.css": {
+      "path": "css/css/components/nav-menu.css",
+      "mediaType": "text/css",
+      "sha256": "9b292f4470583b35f22c3e2abbee4c6adb74bbe82a41c696432e89a31d5b85f5",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/nav-menu.css"
+      }
+    },
+    "css/css/components/page-header.css": {
+      "path": "css/css/components/page-header.css",
+      "mediaType": "text/css",
+      "sha256": "16981cc4a0aabc7bec34210de000cc2f578eb334312beaaf6578ea1218918ece",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/page-header.css"
+      }
+    },
+    "css/css/components/page-layouts.css": {
+      "path": "css/css/components/page-layouts.css",
+      "mediaType": "text/css",
+      "sha256": "29dfc5a2b8c6425135ef06486244a9fb6fb5d06d5967f52faab0db8541e27bee",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/page-layouts.css"
+      }
+    },
+    "css/css/components/popover.css": {
+      "path": "css/css/components/popover.css",
+      "mediaType": "text/css",
+      "sha256": "5976543bd63d14736876390c6488b9ffe733e44dab0304769ef4a8e50698a9e3",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/popover.css"
+      }
+    },
+    "css/css/components/progress-bar.css": {
+      "path": "css/css/components/progress-bar.css",
+      "mediaType": "text/css",
+      "sha256": "bbb8cb50ca8849bd96c2e6af7e5102549aab221eca3fbf3a8dd0630eefd7f18d",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/progress-bar.css"
+      }
+    },
+    "css/css/components/progress-spinner.css": {
+      "path": "css/css/components/progress-spinner.css",
+      "mediaType": "text/css",
+      "sha256": "ff92ef788497d8d3581ee1ba7a7036c484f936fc9a7f4718d7b1cd744fd06c52",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/progress-spinner.css"
+      }
+    },
+    "css/css/components/radio.css": {
+      "path": "css/css/components/radio.css",
+      "mediaType": "text/css",
+      "sha256": "bdbdf48d90089e2311248dfe79842382aaec9c3a51daf5890f1bae76d8a81bd4",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/radio.css"
+      }
+    },
+    "css/css/components/section.css": {
+      "path": "css/css/components/section.css",
+      "mediaType": "text/css",
+      "sha256": "2f21ca6d6000a68f1ab9aace30dad0d8f9804d8ce991150fe7f253a83f5ec535",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/section.css"
+      }
+    },
+    "css/css/components/select.css": {
+      "path": "css/css/components/select.css",
+      "mediaType": "text/css",
+      "sha256": "aa0d4a0a6ced326fe2d868b57c50b6e345e59264eeab67e516878cf3d0075acc",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/select.css"
+      }
+    },
+    "css/css/components/setup-layout.css": {
+      "path": "css/css/components/setup-layout.css",
+      "mediaType": "text/css",
+      "sha256": "80b870a578ae29009e446d81209afbeba114e1a97052ffb1f9e4bd8f69881bb3",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/setup-layout.css"
+      }
+    },
+    "css/css/components/skeleton-gate.css": {
+      "path": "css/css/components/skeleton-gate.css",
+      "mediaType": "text/css",
+      "sha256": "b1e33e0cf7725e38126d3bf19ba6f146094a7917433edaa4f7dbd6bdc50eb628",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/skeleton-gate.css"
+      }
+    },
+    "css/css/components/skeleton.css": {
+      "path": "css/css/components/skeleton.css",
+      "mediaType": "text/css",
+      "sha256": "5cf2b233684fc9af96de11cc5ecdae13b8aa668fbb9c689e109968b3596400a0",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/skeleton.css"
+      }
+    },
+    "css/css/components/stack.css": {
+      "path": "css/css/components/stack.css",
+      "mediaType": "text/css",
+      "sha256": "07093e79a483217bdb68f10366743fe5d4decc8eed1aeac6fdc73ff8e53c17cf",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/stack.css"
+      }
+    },
+    "css/css/components/stepper.css": {
+      "path": "css/css/components/stepper.css",
+      "mediaType": "text/css",
+      "sha256": "ef168bf31c40432d9b259f69c3499467b4da9ad0890ecffe99b83c598cd0cacc",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/stepper.css"
+      }
+    },
+    "css/css/components/switch.css": {
+      "path": "css/css/components/switch.css",
+      "mediaType": "text/css",
+      "sha256": "3dc7696375df0922eb53a8bdcaad10a3ac777fe74d65cddf3001ad0aacc8cefc",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/switch.css"
+      }
+    },
+    "css/css/components/table-of-contents.css": {
+      "path": "css/css/components/table-of-contents.css",
+      "mediaType": "text/css",
+      "sha256": "79c15e33ddddc45d79775d9925a32bbf2fcb258b2aac3511c7aa088dd9a9faf8",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/table-of-contents.css"
+      }
+    },
+    "css/css/components/table.css": {
+      "path": "css/css/components/table.css",
+      "mediaType": "text/css",
+      "sha256": "59723753f371e22ee1e1caf6b84f4b106b9231b59145c56f99141f21a61a88cb",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/table.css"
+      }
+    },
+    "css/css/components/tabs.css": {
+      "path": "css/css/components/tabs.css",
+      "mediaType": "text/css",
+      "sha256": "2963e9a75ee6c61051b4d6aaed0b8032814da45d8750980731ba7c1119148fd3",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/tabs.css"
+      }
+    },
+    "css/css/components/textarea.css": {
+      "path": "css/css/components/textarea.css",
+      "mediaType": "text/css",
+      "sha256": "c67b0979670ddffa47cf4be5d985e409b2aca250d485feeaf262e946e3b6f68e",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/textarea.css"
+      }
+    },
+    "css/css/components/theme-switch.css": {
+      "path": "css/css/components/theme-switch.css",
+      "mediaType": "text/css",
+      "sha256": "ab252506e4d1b69df7be7d696dfb751871e988d796542a2e3c3aec1fee51a79e",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/theme-switch.css"
+      }
+    },
+    "css/css/components/tooltip.css": {
+      "path": "css/css/components/tooltip.css",
+      "mediaType": "text/css",
+      "sha256": "8f9619720dd0dffacac539c386274037a895ca3652532d024d9b1c86e77f06a5",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/components/tooltip.css"
+      }
+    },
+    "css/css/fonts.css": {
+      "path": "css/css/fonts.css",
+      "mediaType": "text/css",
+      "sha256": "fadc4940b717e7505e048c2c9cac14b49d8d1a0f867cba84f66e0e098831adca",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./fonts.css"
+      }
+    },
+    "css/css/fonts/OFL.txt": {
+      "path": "css/css/fonts/OFL.txt",
+      "mediaType": "text/plain",
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/fonts/OFL.txt"
+      }
+    },
+    "css/css/fonts/inter-cyrillic-ext.woff2": {
+      "path": "css/css/fonts/inter-cyrillic-ext.woff2",
+      "mediaType": "font/woff2",
+      "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/fonts/inter-cyrillic-ext.woff2"
+      }
+    },
+    "css/css/fonts/inter-cyrillic.woff2": {
+      "path": "css/css/fonts/inter-cyrillic.woff2",
+      "mediaType": "font/woff2",
+      "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/fonts/inter-cyrillic.woff2"
+      }
+    },
+    "css/css/fonts/inter-latin-ext.woff2": {
+      "path": "css/css/fonts/inter-latin-ext.woff2",
+      "mediaType": "font/woff2",
+      "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/fonts/inter-latin-ext.woff2"
+      }
+    },
+    "css/css/fonts/inter-latin.woff2": {
+      "path": "css/css/fonts/inter-latin.woff2",
+      "mediaType": "font/woff2",
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/fonts/inter-latin.woff2"
+      }
+    },
+    "css/css/foundation.css": {
+      "path": "css/css/foundation.css",
+      "mediaType": "text/css",
+      "sha256": "28a7b2f5e43af4a63ad9bce8523c3b6f0ecba4131af114f659aea0da86343f18",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/foundation.css"
+      }
+    },
+    "css/css/foundation/document.css": {
+      "path": "css/css/foundation/document.css",
+      "mediaType": "text/css",
+      "sha256": "f93bce0346cf863324952bc78cad399c50cdc015406c3cd3d39cb226b5b896b4",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/foundation/document.css"
+      }
+    },
+    "css/css/foundation/focus.css": {
+      "path": "css/css/foundation/focus.css",
+      "mediaType": "text/css",
+      "sha256": "f92ba0088c2787ef9d73fd9a90f5895eb7732b407a2d2b33fc5b0b57f870c020",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/foundation/focus.css"
+      }
+    },
+    "css/css/foundation/preferences.css": {
+      "path": "css/css/foundation/preferences.css",
+      "mediaType": "text/css",
+      "sha256": "7f8bac1940684376602cbba0b0f8ea2074b09b487102fb24560c35db9bf7065f",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/foundation/preferences.css"
+      }
+    },
+    "css/css/foundation/reset.css": {
+      "path": "css/css/foundation/reset.css",
+      "mediaType": "text/css",
+      "sha256": "eb38e929591184555923f3cea22e1246367c1b235b2aab70424aa497bd2018c4",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/foundation/reset.css"
+      }
+    },
+    "css/css/primitives/anchored-disclosure.css": {
+      "path": "css/css/primitives/anchored-disclosure.css",
+      "mediaType": "text/css",
+      "sha256": "9a84173cae123e660e094c07dfece628c5188e6cb0c7290582ff1649e2ba816c",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/anchored-disclosure.css"
+      }
+    },
+    "css/css/primitives/control.css": {
+      "path": "css/css/primitives/control.css",
+      "mediaType": "text/css",
+      "sha256": "eb9c54c2694c55ce56f544bdbc4c1299c010bab1b3d338228e6ca2f2fff39be8",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/control.css"
+      }
+    },
+    "css/css/primitives/floating-arrow.css": {
+      "path": "css/css/primitives/floating-arrow.css",
+      "mediaType": "text/css",
+      "sha256": "7fc1fc77796e6ffe8cfb39df9f3058893fbaa66f37c87433dc2bc131a0c94b34",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/floating-arrow.css"
+      }
+    },
+    "css/css/primitives/floating-reveal.css": {
+      "path": "css/css/primitives/floating-reveal.css",
+      "mediaType": "text/css",
+      "sha256": "3c41fa1f2ce57bdaacc76f45f9567bc61584ebc5917fbb0e41d71714443500ef",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/floating-reveal.css"
+      }
+    },
+    "css/css/primitives/form-validation.css": {
+      "path": "css/css/primitives/form-validation.css",
+      "mediaType": "text/css",
+      "sha256": "a8190511649680251438747887d889324b6b787b4f8c1346e845ca82b0bff71e",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/form-validation.css"
+      }
+    },
+    "css/css/primitives/modal-motion.css": {
+      "path": "css/css/primitives/modal-motion.css",
+      "mediaType": "text/css",
+      "sha256": "49ab73e1f8b770ad8323e85328478f15421c46549dca253267af5cdea1f9c36b",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/modal-motion.css"
+      }
+    },
+    "css/css/primitives/modal-scroll.css": {
+      "path": "css/css/primitives/modal-scroll.css",
+      "mediaType": "text/css",
+      "sha256": "5e5ce3a147658eb2075379b5947644cd251087a3cc0b94e39493fe7a42cb5c1f",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/modal-scroll.css"
+      }
+    },
+    "css/css/primitives/modal-surface.css": {
+      "path": "css/css/primitives/modal-surface.css",
+      "mediaType": "text/css",
+      "sha256": "2331ab6339b4be55291d17a50c6dceb9d94ad03df0d89d6bba33bbffa1b2f600",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/modal-surface.css"
+      }
+    },
+    "css/css/primitives/scroll-edge.css": {
+      "path": "css/css/primitives/scroll-edge.css",
+      "mediaType": "text/css",
+      "sha256": "3cf747adad545f601d0e9c4d7dce22b9744d97c67efcbdd0fe3a41464c129e77",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/scroll-edge.css"
+      }
+    },
+    "css/css/primitives/surface.css": {
+      "path": "css/css/primitives/surface.css",
+      "mediaType": "text/css",
+      "sha256": "182469d85062b38337a610274b8c3076862bcdb4de359a9cc9b27fb6f7ed033c",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./dist/primitives/surface.css"
+      }
+    },
+    "css/css/styles.css": {
+      "path": "css/css/styles.css",
+      "mediaType": "text/css",
+      "sha256": "1c936bc0e24350d291cf74c033dbe0f21b0121a36fb8a129e9b5637d21cc070c",
+      "source": {
+        "package": "@codemonster-ru/ui-css",
+        "version": "2.0.2",
+        "export": "./styles.css"
+      }
+    },
+    "css/tokens/breakpoints.css": {
       "path": "css/tokens/breakpoints.css",
       "mediaType": "text/css",
       "sha256": "9b8ba2dd2de7cd95c1631d0e7300e829484944053a50f9fcac6c5eaa18d47fa7",
       "source": {
         "package": "@codemonster-ru/ui-tokens",
-        "version": "2.0.0-dev.0",
-        "export": "./breakpoints.css"
+        "version": "2.0.2",
+        "export": "./dist/breakpoints.css"
       }
     },
-    "tokens:tokens.css": {
+    "css/tokens/tokens.css": {
       "path": "css/tokens/tokens.css",
       "mediaType": "text/css",
-      "sha256": "2607e4e8daf2e7df764c8515c4ab2d725b2791a942cf31a26b83a2212937f434",
+      "sha256": "10fe19beee9c42c181b1d77c4766ef16e76722b2725f79a69012b3bba1bf3bd0",
       "source": {
         "package": "@codemonster-ru/ui-tokens",
-        "version": "2.0.0-dev.0",
+        "version": "2.0.2",
         "export": "./tokens.css"
       }
     },
-    "css:styles.css": {
-      "path": "css/css/styles.css",
+    "css/utilities/utilities.css": {
+      "path": "css/utilities/utilities.css",
       "mediaType": "text/css",
-      "sha256": "0c9a81f5022840bfaf89652e372913f6a4c003240de3d18b9001150e9235da4a",
+      "sha256": "767b568dfc367bf6f0c8fb3eb92ea7e25b211b40265f9c82c89b157eedd3ca47",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./styles.css"
+        "package": "@codemonster-ru/ui-utilities",
+        "version": "2.0.2",
+        "export": "./utilities.css"
       }
     },
-    "css:foundation.css": {
-      "path": "css/css/foundation.css",
-      "mediaType": "text/css",
-      "sha256": "3a45abe1048cdfc8d0ca73b44f34aa8717cf135d788fbf723630c3ff497a4e30",
+    "icons/activity.json": {
+      "path": "icons/activity.json",
+      "mediaType": "application/json",
+      "sha256": "a827ad3df4f3046df0ed8dfafc8655c36cac67ade6280c48a39a72372c73c146",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./foundation.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:foundation/reset.css": {
-      "path": "css/css/foundation/reset.css",
-      "mediaType": "text/css",
-      "sha256": "e53d1d3a9510a7adeef83d4a4ea79c0440d2949aee37aacad8c909475a0ed3f1",
+    "icons/alertCircle.json": {
+      "path": "icons/alertCircle.json",
+      "mediaType": "application/json",
+      "sha256": "3597a73fa24dbb65fdaa7a3e092d6aaa7e499a4255db789b8ea63d4d78eefec6",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./dist/foundation/reset.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:foundation/document.css": {
-      "path": "css/css/foundation/document.css",
-      "mediaType": "text/css",
-      "sha256": "9b72b68845262bf2d9670f3e341f92ce8bab439344a390d4f95cfc58c7b53032",
+    "icons/archive.json": {
+      "path": "icons/archive.json",
+      "mediaType": "application/json",
+      "sha256": "9f0f4e162acf90745075107b22c4669550918160bb36357bd98902daa6d21384",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./dist/foundation/document.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:foundation/focus.css": {
-      "path": "css/css/foundation/focus.css",
-      "mediaType": "text/css",
-      "sha256": "84fbb2712ef354371b88e9a16730c886e0d48cdd32346b6fa394cf39be650aaf",
+    "icons/arrowDown.json": {
+      "path": "icons/arrowDown.json",
+      "mediaType": "application/json",
+      "sha256": "615937125763f75408c3aed23cdb9f0807525ed15adab93b1bde81737f3a0db8",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./dist/foundation/focus.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:foundation/preferences.css": {
-      "path": "css/css/foundation/preferences.css",
-      "mediaType": "text/css",
-      "sha256": "292367b4be9853d38035e13fdb452b4d2c4f8c1432c1cb57842517b6daa1cc2c",
+    "icons/arrowDownLong.json": {
+      "path": "icons/arrowDownLong.json",
+      "mediaType": "application/json",
+      "sha256": "76bf43ff5162dcf58a1df4c21c3bc5275781c8e70344226026f0d109bc657d08",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./dist/foundation/preferences.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:primitives/control.css": {
-      "path": "css/css/primitives/control.css",
-      "mediaType": "text/css",
-      "sha256": "0aa87ece70c17ac17ada99787b0199a8b33d026e67a44308092001d680ef2cf4",
+    "icons/arrowLeft.json": {
+      "path": "icons/arrowLeft.json",
+      "mediaType": "application/json",
+      "sha256": "026d408579ffb155c32d742b18bd51dc42789aba2cab9e86d00b2f48834ab93a",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./dist/primitives/control.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:primitives/surface.css": {
-      "path": "css/css/primitives/surface.css",
-      "mediaType": "text/css",
-      "sha256": "d98ed38f66ffa97cca541ae1aa44a9ba5b18a047ce42dda64a1aa5a88d3b48e6",
+    "icons/arrowLeftLong.json": {
+      "path": "icons/arrowLeftLong.json",
+      "mediaType": "application/json",
+      "sha256": "34d39d49b99055a816780b68111f3489244802d61f2ead94ff85f819b8515cfa",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./dist/primitives/surface.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/accordion.css": {
-      "path": "css/css/components/accordion.css",
-      "mediaType": "text/css",
-      "sha256": "9066060bfb5e359b305aac783ce8799c17928bd54bcccdd607fd7f9f6b0a678b",
+    "icons/arrowRight.json": {
+      "path": "icons/arrowRight.json",
+      "mediaType": "application/json",
+      "sha256": "a0f6850eb325a328d3468f18194d8f368487371f4d65d2114fef25ca6976382a",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./accordion.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/admin-layout.css": {
-      "path": "css/css/components/admin-layout.css",
-      "mediaType": "text/css",
-      "sha256": "bfd1ca47a9b86359a5f704b5d4afd8645cfd45ba324b8bb8c8723ea9aaa81691",
+    "icons/arrowRightLong.json": {
+      "path": "icons/arrowRightLong.json",
+      "mediaType": "application/json",
+      "sha256": "641620c9707eeef9581729715e7887edc893ed76a27ca1654de4bf154cd50b17",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./admin-layout.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/admin-shell.css": {
-      "path": "css/css/components/admin-shell.css",
-      "mediaType": "text/css",
-      "sha256": "18622f3fe0ac95fe7f559e4c360e35f645002aae2862cf4dab954a694537f239",
+    "icons/arrowTurnLeftDown.json": {
+      "path": "icons/arrowTurnLeftDown.json",
+      "mediaType": "application/json",
+      "sha256": "b421e3085f6c0ba949c57cb0dbabe271bd30d63c3116871cf62c55067d9aa280",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./admin-shell.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/alert.css": {
-      "path": "css/css/components/alert.css",
-      "mediaType": "text/css",
-      "sha256": "67260ac042bb29980ba04729a06fc462f74186f05068c4d11312fa37f6e3a3e8",
+    "icons/arrowTurnRightUp.json": {
+      "path": "icons/arrowTurnRightUp.json",
+      "mediaType": "application/json",
+      "sha256": "7f89d117dd448951d52376c37dba7429502689ce8c31dd672fdeab470295efba",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./alert.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/app-shell.css": {
-      "path": "css/css/components/app-shell.css",
-      "mediaType": "text/css",
-      "sha256": "02ef5a296b291b7facb43faff5ff936eeae1f90caab7333245128c5f77548c63",
+    "icons/arrowTurnUpLeft.json": {
+      "path": "icons/arrowTurnUpLeft.json",
+      "mediaType": "application/json",
+      "sha256": "126669bb7c8ce627904f91555ec7b1ab7226a8029f5b704a3c1f58e902bd697c",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./app-shell.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/avatar.css": {
-      "path": "css/css/components/avatar.css",
-      "mediaType": "text/css",
-      "sha256": "bdfd7e82b2375df449d69ec818e2547a24fd8c63d3940f3091aaabb9930f5534",
+    "icons/arrowTurnUpRight.json": {
+      "path": "icons/arrowTurnUpRight.json",
+      "mediaType": "application/json",
+      "sha256": "75156cccf2a08c7ee10f232d46879929f02db54ce126ac3d402776ac02730438",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./avatar.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/badge.css": {
-      "path": "css/css/components/badge.css",
-      "mediaType": "text/css",
-      "sha256": "3ee64db2001e64f7933029adb8ed5afb1bd5e1cc3e20f3de6e6c91c6d9cd25cf",
+    "icons/arrowUp.json": {
+      "path": "icons/arrowUp.json",
+      "mediaType": "application/json",
+      "sha256": "b2702425e0c96f77425c74afc75f415fc20eecd4cb910efd0acc6e24d23cc41a",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./badge.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/breadcrumbs.css": {
-      "path": "css/css/components/breadcrumbs.css",
-      "mediaType": "text/css",
-      "sha256": "c3e9de54ba570d8dc0d56d52f074eb58a58673370044e6a6fef173d13469efb3",
+    "icons/arrowUpLong.json": {
+      "path": "icons/arrowUpLong.json",
+      "mediaType": "application/json",
+      "sha256": "92dde5741a16e0f43614953ad00660a6385afb51618ba83dd1f43b7c5fdb09e6",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./breadcrumbs.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/button.css": {
-      "path": "css/css/components/button.css",
-      "mediaType": "text/css",
-      "sha256": "c29e68d563e6e60033c0cd3fb8ac40227514a2d48c43b1987b33df62ee97a31c",
+    "icons/ban.json": {
+      "path": "icons/ban.json",
+      "mediaType": "application/json",
+      "sha256": "efd2288026f174d060602428a50b84f4a624af769913cc76423b95f83a5a586a",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./button.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/card.css": {
-      "path": "css/css/components/card.css",
-      "mediaType": "text/css",
-      "sha256": "5fc7d7f8519b4d6b5f0c7f1c2a3c3af3b9265183441f3444bc6872e936e78057",
+    "icons/bars.json": {
+      "path": "icons/bars.json",
+      "mediaType": "application/json",
+      "sha256": "84d00d420b8770e438c5ef720e698435a9c06c9d065a20786f879fbd2076ff54",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./card.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/checkbox.css": {
-      "path": "css/css/components/checkbox.css",
-      "mediaType": "text/css",
-      "sha256": "41a59ea2ba634d471782b5e0aa9f3bc9f6dcadf2da63ab56e7cd14b1288b8394",
+    "icons/bell.json": {
+      "path": "icons/bell.json",
+      "mediaType": "application/json",
+      "sha256": "71768fdd9f7f95610b7928084d431ebf6aca7408bcc93ce9343208aceb64165c",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./checkbox.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/command-palette.css": {
-      "path": "css/css/components/command-palette.css",
-      "mediaType": "text/css",
-      "sha256": "fe08eacc34af6df5d75521ded509477f4680a31911912ed54568f4073b5156b1",
+    "icons/bookmark.json": {
+      "path": "icons/bookmark.json",
+      "mediaType": "application/json",
+      "sha256": "0bd787629e216e4f3854061db4b591a7c36077f9da21e731f1cf2bb18644ab4b",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./command-palette.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/column-chooser.css": {
-      "path": "css/css/components/column-chooser.css",
-      "mediaType": "text/css",
-      "sha256": "db3f7abddf047e15690f04856722a45a86409ffaaaf55266ef3fc584006e2b67",
+    "icons/briefcase.json": {
+      "path": "icons/briefcase.json",
+      "mediaType": "application/json",
+      "sha256": "b21be14f46ad6984fb03fed059a5802f6319d72b9d97d89f3fa3e8daa8b7b14e",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./column-chooser.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/container.css": {
-      "path": "css/css/components/container.css",
-      "mediaType": "text/css",
-      "sha256": "5aacb903b5acd8000a798a495ef239c06036149c870a1c9b27948bd87f55d094",
+    "icons/building.json": {
+      "path": "icons/building.json",
+      "mediaType": "application/json",
+      "sha256": "a586afe6a77c5cae9dd8951160cc04e4d2cd60c74d0f25ee494a903c0810395e",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./container.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/data-table.css": {
-      "path": "css/css/components/data-table.css",
-      "mediaType": "text/css",
-      "sha256": "c8c4e562b70c4a1948d5216dd0aa6d7a428bc3e797b1af96a6fd5b2ea402db69",
+    "icons/calendar.json": {
+      "path": "icons/calendar.json",
+      "mediaType": "application/json",
+      "sha256": "07fd3b843a60056baf2888ae6bb26a9979f42660d60d02d3ccb16c71210e7ee8",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./data-table.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/date-picker.css": {
-      "path": "css/css/components/date-picker.css",
-      "mediaType": "text/css",
-      "sha256": "3fd4012629d78d8a79e5364d642b01baf474c544060fdb70bb296e33ad19572f",
+    "icons/caretDown.json": {
+      "path": "icons/caretDown.json",
+      "mediaType": "application/json",
+      "sha256": "62c28ec64ac7498cd80e82ccdfa49fac0c01ed2818e8c011dee4f2e189e17be9",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./date-picker.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/divider.css": {
-      "path": "css/css/components/divider.css",
-      "mediaType": "text/css",
-      "sha256": "1f72e0af0dfea29bd107dd72a16f65476e74d42d48e6573c209fc6e32209a7df",
+    "icons/caretLeft.json": {
+      "path": "icons/caretLeft.json",
+      "mediaType": "application/json",
+      "sha256": "5c471ee637f9a772a59849356d48f08747b56c4388916585b6a76f61fa80c0f3",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./divider.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/dialog.css": {
-      "path": "css/css/components/dialog.css",
-      "mediaType": "text/css",
-      "sha256": "5127830217c3fa0f60aef9f390e6e3c52153296aea52c1247652030f74087687",
+    "icons/caretRight.json": {
+      "path": "icons/caretRight.json",
+      "mediaType": "application/json",
+      "sha256": "3ddf8cd743fa1dfdbdce4bdb2043eb82d2f3b888ca6d2edcd022e837c0f11ae9",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./dialog.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/document-layout.css": {
-      "path": "css/css/components/document-layout.css",
-      "mediaType": "text/css",
-      "sha256": "70622e2f555352d091da40cf06e9327bf9ecb8d4d4b2eba6e142204a8472180d",
+    "icons/caretUp.json": {
+      "path": "icons/caretUp.json",
+      "mediaType": "application/json",
+      "sha256": "3bde6e443b853fda5e50f8647a0056a673bde5df78bc22436abad352ec982d43",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./document-layout.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/dropdown.css": {
-      "path": "css/css/components/dropdown.css",
-      "mediaType": "text/css",
-      "sha256": "cf02d2ab254ae80eefe67497f4ccc55e64705cc107177e04dc10db179069d10d",
+    "icons/chartBar.json": {
+      "path": "icons/chartBar.json",
+      "mediaType": "application/json",
+      "sha256": "f2c7e9992c9d69f07fc9aed7a181b1eef5870b4eff412c6b80bf36f1a3762ec1",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./dropdown.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/drawer.css": {
-      "path": "css/css/components/drawer.css",
-      "mediaType": "text/css",
-      "sha256": "e5dc387a80990c3ffb965fccb4ec71922db324f5555b7c6fd41e2c0e36f87fc8",
+    "icons/check.json": {
+      "path": "icons/check.json",
+      "mediaType": "application/json",
+      "sha256": "38264ccb8e1c09c8370964858467898cbce57021203a0bca7d539b0179a92039",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./drawer.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/field.css": {
-      "path": "css/css/components/field.css",
-      "mediaType": "text/css",
-      "sha256": "98889cd77547f6368669717b6f4bf5fdac0973fbc9c6c5b1faf38ec4fc18b9b6",
+    "icons/checkCircle.json": {
+      "path": "icons/checkCircle.json",
+      "mediaType": "application/json",
+      "sha256": "a2eda40525f2b520a0366c8821eac564890cf7186c1c32d13f6e47c327e5a8ec",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./field.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/fieldset.css": {
-      "path": "css/css/components/fieldset.css",
-      "mediaType": "text/css",
-      "sha256": "b1c7e2b0387e29137c9b998a3530c8910b8a1b9adcbda1dcfcdf560e6bfecc88",
+    "icons/chevronDown.json": {
+      "path": "icons/chevronDown.json",
+      "mediaType": "application/json",
+      "sha256": "36289a75bdc35f67a2afe967b0a2c1f281bba5144f015f0ce827bdee8ef71072",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./fieldset.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/grid.css": {
-      "path": "css/css/components/grid.css",
-      "mediaType": "text/css",
-      "sha256": "7a409fb6dec3dac0d68363c348111f2acc3add7f95cf8f7018556f39def24d7f",
+    "icons/chevronLeft.json": {
+      "path": "icons/chevronLeft.json",
+      "mediaType": "application/json",
+      "sha256": "c8a523e619cbfd37f8a972ed4e9fe8bb4676c18b224ca1423b6418fb16a1be84",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./grid.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/icon-button.css": {
-      "path": "css/css/components/icon-button.css",
-      "mediaType": "text/css",
-      "sha256": "5ee2e474bdc74ad9b23a349ebed297d6f91c65c2c895cb697567eeac7cdc82cd",
+    "icons/chevronRight.json": {
+      "path": "icons/chevronRight.json",
+      "mediaType": "application/json",
+      "sha256": "e015d1f342ff6bc02b5ae6fcd98d92e85bda818eb2af7e1e2bd159085eafdd4a",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./icon-button.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/icon.css": {
-      "path": "css/css/components/icon.css",
-      "mediaType": "text/css",
-      "sha256": "f3cdbe5fe05d88887959816be32f35b96af50997e13baec729a3ac6d7821a23b",
+    "icons/chevronUp.json": {
+      "path": "icons/chevronUp.json",
+      "mediaType": "application/json",
+      "sha256": "e725b506d93372127d245e8c1ee5b840c36abdb4d44649148c250eae268285e1",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./icon.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/input.css": {
-      "path": "css/css/components/input.css",
-      "mediaType": "text/css",
-      "sha256": "0c176a098e8917cff3f55a0ed6531ec4d826b0206f7af60aff7c63116b1702a7",
+    "icons/circleHalf.json": {
+      "path": "icons/circleHalf.json",
+      "mediaType": "application/json",
+      "sha256": "e7fdecf4018060b6a8862800d03ebee340a8a4ffcb75ca4485a35dcafcf0b0eb",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./input.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/inline.css": {
-      "path": "css/css/components/inline.css",
-      "mediaType": "text/css",
-      "sha256": "22fa8cfc55aaa77e87c9a92611051e49a95aafaaaab8c5402cadebebdf5f1927",
+    "icons/circleNotch.json": {
+      "path": "icons/circleNotch.json",
+      "mediaType": "application/json",
+      "sha256": "51e1d0954e53078d154cac8a69510c5b4e89a5a5f11fa7f09d1040752ef1c532",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./inline.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/link.css": {
-      "path": "css/css/components/link.css",
-      "mediaType": "text/css",
-      "sha256": "871712ed84ab7663af857cb050c9f5aabdde4a26f84cd6ac9f1738f42b05f1f8",
+    "icons/clipboard.json": {
+      "path": "icons/clipboard.json",
+      "mediaType": "application/json",
+      "sha256": "96266fb5240fddee4dee64b8fa021deb576ced4b32ece4fccb2a9f0be02a6a33",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./link.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/menu-bar.css": {
-      "path": "css/css/components/menu-bar.css",
-      "mediaType": "text/css",
-      "sha256": "94ec4fae07f4686a3730c2b1884a56c14a3167afe5b61b5f89f6595cb7854a72",
+    "icons/clock.json": {
+      "path": "icons/clock.json",
+      "mediaType": "application/json",
+      "sha256": "efa424a10200d6d444b95b7fc8f88166897761c05676a5266bcc747231df67cb",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./menu-bar.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/menu.css": {
-      "path": "css/css/components/menu.css",
-      "mediaType": "text/css",
-      "sha256": "d390ada543f317e717625c1e4634bbbb8439d3b11b0f49edfed5312f96fe7de9",
+    "icons/cloud.json": {
+      "path": "icons/cloud.json",
+      "mediaType": "application/json",
+      "sha256": "f744412880cbf2c6655f306c7892c19043aa34c5e49affbdcbe8852dccb50fe2",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./menu.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/nav-menu.css": {
-      "path": "css/css/components/nav-menu.css",
-      "mediaType": "text/css",
-      "sha256": "4a9154493ac5ad527c20b7a866c32f6045d653fe7febdd2d5871c70fcab5e8f0",
+    "icons/code.json": {
+      "path": "icons/code.json",
+      "mediaType": "application/json",
+      "sha256": "2dff0f4fb7a5bee9b7756bc0ee3211f1a7024d6870235cdedd362336bf715314",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./nav-menu.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/popover.css": {
-      "path": "css/css/components/popover.css",
-      "mediaType": "text/css",
-      "sha256": "fdab8cacb244c0b310facce159ee1ac7aa25fa4091ae1db0f597035aae68490f",
+    "icons/collapse.json": {
+      "path": "icons/collapse.json",
+      "mediaType": "application/json",
+      "sha256": "4ecd2eccb5089bec3aad0315dcdb4b4c255b68b1562ea8a67d03411003eccb48",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./popover.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/progress-bar.css": {
-      "path": "css/css/components/progress-bar.css",
-      "mediaType": "text/css",
-      "sha256": "56205d35fc85c9c216048ae63f13e001f0ec4ebf318a5eda3c8f2513107d1a9d",
+    "icons/columns.json": {
+      "path": "icons/columns.json",
+      "mediaType": "application/json",
+      "sha256": "c547697fe75a6e11fa4c34fd140aa2af9b79ac6140031c3b6eff48cdc9caea0b",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./progress-bar.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/progress-spinner.css": {
-      "path": "css/css/components/progress-spinner.css",
-      "mediaType": "text/css",
-      "sha256": "742dcb2bb45a64667c06e9806a38912b279602bb393e9584d6a86ed062bc28cc",
+    "icons/copy.json": {
+      "path": "icons/copy.json",
+      "mediaType": "application/json",
+      "sha256": "163ee7609bd5dfdaa59ffd5ff22615d24e7e34b51d0ef41b95103bf7b83b8af7",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./progress-spinner.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/radio.css": {
-      "path": "css/css/components/radio.css",
-      "mediaType": "text/css",
-      "sha256": "daab1b26fd527e37d81768767409ed914b351e02714d2ec92b389be0fc0643c2",
+    "icons/cpu.json": {
+      "path": "icons/cpu.json",
+      "mediaType": "application/json",
+      "sha256": "c679a9054b403510d9a8695256ee3ebded4345f803250d7d2cd7c321c5295396",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./radio.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/select.css": {
-      "path": "css/css/components/select.css",
-      "mediaType": "text/css",
-      "sha256": "28a5a6b5dd3ff9d9b82c1fc8b2afd8de7c28acab6da5c357a4eaadc8d07ce035",
+    "icons/creditCard.json": {
+      "path": "icons/creditCard.json",
+      "mediaType": "application/json",
+      "sha256": "763a9a8ae3ccf340e277b1285289c36d67499859a195bc369a8f09c60647434c",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./select.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/section.css": {
-      "path": "css/css/components/section.css",
-      "mediaType": "text/css",
-      "sha256": "adbc765c9b506d8005e5bb494fd4b09c2af4b67c45bb34fb122222bbbdbb75bb",
+    "icons/database.json": {
+      "path": "icons/database.json",
+      "mediaType": "application/json",
+      "sha256": "b2c8d9ddd1e0f6ca90f04a57135cba9d705d83e3fd5ca64f9972190dccaf1fd1",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./section.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/setup-layout.css": {
-      "path": "css/css/components/setup-layout.css",
-      "mediaType": "text/css",
-      "sha256": "00ec6d285e68df94611b534542a73481852c26a270b23b41b82b28f4fc16e6e6",
+    "icons/download.json": {
+      "path": "icons/download.json",
+      "mediaType": "application/json",
+      "sha256": "0edfd3dacfc441f7d9b382986cd82e01961178ba50f11c17684e0927898817d2",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./setup-layout.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/skeleton.css": {
-      "path": "css/css/components/skeleton.css",
-      "mediaType": "text/css",
-      "sha256": "3d4d411311b81373bc05ecbd753947bb6fd80ec1e40f05d492e8f1423817c793",
+    "icons/ellipsis.json": {
+      "path": "icons/ellipsis.json",
+      "mediaType": "application/json",
+      "sha256": "44f439bda84f8fa1a2de5f3bc582dadbfe3be07183fe1e853ceb6af4acb91b6e",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./skeleton.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/stack.css": {
-      "path": "css/css/components/stack.css",
-      "mediaType": "text/css",
-      "sha256": "62236788f44a6fe12af478d7aca29240d93b1f5a09a01393de7e6d1b7934f52f",
+    "icons/expand.json": {
+      "path": "icons/expand.json",
+      "mediaType": "application/json",
+      "sha256": "5b13565170525acebaba917bb8e1a885dc9b4e60fa9a7b42659cfc6392be440a",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./stack.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/stepper.css": {
-      "path": "css/css/components/stepper.css",
-      "mediaType": "text/css",
-      "sha256": "bc1ac5d109aa3c3eab22fcbc52378ed705f8e97a4c0cc7daa2ca4aa833242f74",
+    "icons/externalLink.json": {
+      "path": "icons/externalLink.json",
+      "mediaType": "application/json",
+      "sha256": "c6042ce29b4311cd6449641972dd29bf41cfbfd8cf53f199e9d96af2525eb4ff",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./stepper.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/switch.css": {
-      "path": "css/css/components/switch.css",
-      "mediaType": "text/css",
-      "sha256": "cfb7bcd766d13d4cd57564420af16f1829877e246dad23343bb44da7b3a70651",
+    "icons/eye.json": {
+      "path": "icons/eye.json",
+      "mediaType": "application/json",
+      "sha256": "4b14a1867711e1c8d57565c286341fd6778865fb727495f5d0708d46dd1a284a",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./switch.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/table.css": {
-      "path": "css/css/components/table.css",
-      "mediaType": "text/css",
-      "sha256": "64f6c170225092df3bb99fc127bbb59b5b89b74977e0a9f3dfd3f8d0d6a493c3",
+    "icons/eyeSlash.json": {
+      "path": "icons/eyeSlash.json",
+      "mediaType": "application/json",
+      "sha256": "1bfa83450fad0ad7a425cb67a2f532827291619f3585ca8965c622a693e5cc98",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./table.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/textarea.css": {
-      "path": "css/css/components/textarea.css",
-      "mediaType": "text/css",
-      "sha256": "0c9bda03c88cfcfd48bd6852a6b3ee7e8e95073b99427fee96257aa00ebafa18",
+    "icons/facebook.json": {
+      "path": "icons/facebook.json",
+      "mediaType": "application/json",
+      "sha256": "f075d55700b5616a2eec81f392c9e86123af3bc6cdfe6a795f08d1cc16a4c502",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./textarea.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/table-of-contents.css": {
-      "path": "css/css/components/table-of-contents.css",
-      "mediaType": "text/css",
-      "sha256": "a1f0d843b735ee596ec46e41b77bc701d206faa57b12d8c0267db41b5aac57b5",
+    "icons/file.json": {
+      "path": "icons/file.json",
+      "mediaType": "application/json",
+      "sha256": "e11a6c337f4e9956d07dcef4e138122ac5168b9893678f961c14145b81d8367c",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./table-of-contents.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/tabs.css": {
-      "path": "css/css/components/tabs.css",
-      "mediaType": "text/css",
-      "sha256": "65386454fbcfae69f54893436602d3d44c63fbde2a9f3cdfe99838c61974a113",
+    "icons/fileText.json": {
+      "path": "icons/fileText.json",
+      "mediaType": "application/json",
+      "sha256": "134f0bc14b4026b849533b7cf79cd033e33b5c2a29f556ad298104c99da16372",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./tabs.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/tag.css": {
-      "path": "css/css/components/tag.css",
-      "mediaType": "text/css",
-      "sha256": "22b09bc3cca880523f38b66a03f9a8886d6df91e2d50e2ba93a6f65cad80102e",
+    "icons/filter.json": {
+      "path": "icons/filter.json",
+      "mediaType": "application/json",
+      "sha256": "36aa11d27d8bdc95c39296bc0ac2c427416328e177c7122a020b558e6e8d305d",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./tag.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/theme-switch.css": {
-      "path": "css/css/components/theme-switch.css",
-      "mediaType": "text/css",
-      "sha256": "002f3899d4f2131b92aeae4bbe8a87362663fe88c3debb7bfd3dcf5637ac1c61",
+    "icons/folder.json": {
+      "path": "icons/folder.json",
+      "mediaType": "application/json",
+      "sha256": "45f9de67892be260034108c86869fe6ec0a55fbf5d7bc02b905497b0d0c8f705",
       "source": {
-        "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./theme-switch.css"
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
       }
     },
-    "css:components/tooltip.css": {
-      "path": "css/css/components/tooltip.css",
-      "mediaType": "text/css",
-      "sha256": "0ef93a6b4d705b64d9067d4cb5c108bd58486f8cdd762e9bbda85d72b5319b3a",
+    "icons/folderOpen.json": {
+      "path": "icons/folderOpen.json",
+      "mediaType": "application/json",
+      "sha256": "a6135d3c3d410d202828406b14da711c618b6737ec3613b387c749cecb2a5fe5",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/funnelX.json": {
+      "path": "icons/funnelX.json",
+      "mediaType": "application/json",
+      "sha256": "ca86aaf3859a6a9d0e12cb4548eb4f0c21ca5148e94d8e46645a48d8379c1aea",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/gear.json": {
+      "path": "icons/gear.json",
+      "mediaType": "application/json",
+      "sha256": "65228051d1046bcd447aee74e306f2778161bd3ea2d80d9c431121a11a3b4b58",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/github.json": {
+      "path": "icons/github.json",
+      "mediaType": "application/json",
+      "sha256": "8d0ed6bdc41724f9eaedae6a8f1d73d69d7a426debc49958c86b951da11a73dd",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/globe.json": {
+      "path": "icons/globe.json",
+      "mediaType": "application/json",
+      "sha256": "9a8c8fc23d46e211e6dac55f05fb7dd0f75d15edb8fd181254388c71bee2309a",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/grid.json": {
+      "path": "icons/grid.json",
+      "mediaType": "application/json",
+      "sha256": "7a6586a8de488ea6c182332e45fc80d8bd972fcabfa0b0e0f0dabc999a7613a7",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/hardDrive.json": {
+      "path": "icons/hardDrive.json",
+      "mediaType": "application/json",
+      "sha256": "3244c35d8cf4406e16a24b3a87eee1fe915c50ffa9ec70f2719ce56a41be4a42",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/heart.json": {
+      "path": "icons/heart.json",
+      "mediaType": "application/json",
+      "sha256": "a6ea817f5d451915e9aba009ec0b0885722e5a14067966a118bb623642db7e79",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/history.json": {
+      "path": "icons/history.json",
+      "mediaType": "application/json",
+      "sha256": "4aa409ac9af7970c09bf29da1e90bf4cf4a0dc8d197413500fce4fd23df752ae",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/house.json": {
+      "path": "icons/house.json",
+      "mediaType": "application/json",
+      "sha256": "595d7ef834ed02904f3b0f29ed5b77ec5db362a8eef0917774ab7bba05f5ea85",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/inbox.json": {
+      "path": "icons/inbox.json",
+      "mediaType": "application/json",
+      "sha256": "d4d7549cb9f1ee59c34e0adaef448769f32090eb654b8f441a3b15ac560d9fea",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/index.json": {
+      "path": "icons/index.json",
+      "mediaType": "application/json",
+      "sha256": "4b96cc86b13e0e7e5e9804eb3aab817e6673a1c20df69a23bcb58c38baa82a25",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/info.json": {
+      "path": "icons/info.json",
+      "mediaType": "application/json",
+      "sha256": "86cd4a71055fb38971089697be485c7d8f50f562177f975b2ea0e8e9199b8390",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/infoCircle.json": {
+      "path": "icons/infoCircle.json",
+      "mediaType": "application/json",
+      "sha256": "7ef3712d7153290a7ea77793f9beaab66a554a47f3d172ad8c81c0415daccee1",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/instagram.json": {
+      "path": "icons/instagram.json",
+      "mediaType": "application/json",
+      "sha256": "071df74e1e3394487ac0046315a219802dd31519b1ddf08398b2f53811073b95",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/key.json": {
+      "path": "icons/key.json",
+      "mediaType": "application/json",
+      "sha256": "cd66a82724a07faf21dba4281294f7a383d1b276fdfcf2962e251b7534f56abd",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/layers.json": {
+      "path": "icons/layers.json",
+      "mediaType": "application/json",
+      "sha256": "b8df938e0bbf9a459af38a71d142ebf966754b3ab823bdb4aec62a459316b8ca",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/link.json": {
+      "path": "icons/link.json",
+      "mediaType": "application/json",
+      "sha256": "a7e982ac728725fa833be0159324b5c839bf32528a22c49ebf6185a581282e78",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/lock.json": {
+      "path": "icons/lock.json",
+      "mediaType": "application/json",
+      "sha256": "78777cf92f22ef58c98112ccd633319200ade9453f3df1a918c67d643d6815e7",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/logIn.json": {
+      "path": "icons/logIn.json",
+      "mediaType": "application/json",
+      "sha256": "586b2cd8540ad454fe8e1ea7e46dfc402f769654bed20027f5dce13c8f58bdc9",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/logOut.json": {
+      "path": "icons/logOut.json",
+      "mediaType": "application/json",
+      "sha256": "9bb4826171b271882a928328fe1f12c88b112efa2491e5f07d6d16114ab30de8",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/magnifyingGlass.json": {
+      "path": "icons/magnifyingGlass.json",
+      "mediaType": "application/json",
+      "sha256": "27d185d746973b67646cfeea743f2e6a5103a2eb8e9a178cc02b7a3e9e8485ac",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/mail.json": {
+      "path": "icons/mail.json",
+      "mediaType": "application/json",
+      "sha256": "3cc27b3f0fd37d346e1e310c146c16b13852fa4fcf287be89eaded9ba5f0d46a",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/message.json": {
+      "path": "icons/message.json",
+      "mediaType": "application/json",
+      "sha256": "3b45170ae3efeafea7c049209b33026a36039daf5136022f1a06490ab95ba413",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/minus.json": {
+      "path": "icons/minus.json",
+      "mediaType": "application/json",
+      "sha256": "f27f75892adf437a2a45644938ad7d6d7d93ed28b588de817ad01f4a9ed3fdb3",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/moon.json": {
+      "path": "icons/moon.json",
+      "mediaType": "application/json",
+      "sha256": "1bcb5da04aa294ac481bef02f5a6942939e6a8d23f236c493c15494476cb6ff6",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/pencil.json": {
+      "path": "icons/pencil.json",
+      "mediaType": "application/json",
+      "sha256": "9bc261f9bc64077d8ca2c5868502f4fecc6dcc8cb9b4f3d279a637eb03ffbe66",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/phone.json": {
+      "path": "icons/phone.json",
+      "mediaType": "application/json",
+      "sha256": "1ef2787a84724c7325581d8159ae0ee8565d048c4caf573951d4af60f08ff915",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/plug.json": {
+      "path": "icons/plug.json",
+      "mediaType": "application/json",
+      "sha256": "acad319117e8eee343b56d1ae849606af8252251f07027a1083b5b26486d15cb",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/plus.json": {
+      "path": "icons/plus.json",
+      "mediaType": "application/json",
+      "sha256": "addb03683d76355ad9417d0bcaede7527188939511e8a0c4b0d7dc63b9e9d5e4",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/question.json": {
+      "path": "icons/question.json",
+      "mediaType": "application/json",
+      "sha256": "a2d776c62fa3d5ef650725d26454a454f222d29f894dd9dd3449187c7943a868",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/questionCircle.json": {
+      "path": "icons/questionCircle.json",
+      "mediaType": "application/json",
+      "sha256": "a8484ba8865f054df912aa4c063db09bdf7025c90d34bbdacede1f9dd6a04ed1",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/receipt.json": {
+      "path": "icons/receipt.json",
+      "mediaType": "application/json",
+      "sha256": "7982f9f4128d41cb4856ae9ef635d9b5eca9ba2ddde3042fe36d4392c875a390",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/refresh.json": {
+      "path": "icons/refresh.json",
+      "mediaType": "application/json",
+      "sha256": "36120dac2288763b7baa65341f7045818b9c0c7f21c8e3bbe99372d9ef2cabfd",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/rotateRight.json": {
+      "path": "icons/rotateRight.json",
+      "mediaType": "application/json",
+      "sha256": "0262a8e21b57ab6fb0a963784ca59f43b0b175977cfef68aa7ec2671e55e668d",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/send.json": {
+      "path": "icons/send.json",
+      "mediaType": "application/json",
+      "sha256": "bec00e30acca2971adba2cd44519463dfe6421ec4894af4ff338b4fbbeba3f35",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/server.json": {
+      "path": "icons/server.json",
+      "mediaType": "application/json",
+      "sha256": "65e70796770f90df4c9a9100cc99adbf5956d4bf51e555db6f47459dd91dc4c2",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/share.json": {
+      "path": "icons/share.json",
+      "mediaType": "application/json",
+      "sha256": "9b5955737e5caaf062f9e6106ab681580e5e984c21cfb409fc5b076c6e812bb1",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/shield.json": {
+      "path": "icons/shield.json",
+      "mediaType": "application/json",
+      "sha256": "daa17432af48685e364ae2d20b1d578bcd7d3959bba100e727e2010db32a1596",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/sliders.json": {
+      "path": "icons/sliders.json",
+      "mediaType": "application/json",
+      "sha256": "3f616066dc33050176b6539f256a01673c54cd3ee1676715f9250c5ebd598122",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/sort.json": {
+      "path": "icons/sort.json",
+      "mediaType": "application/json",
+      "sha256": "3f9db9acc4143d591acbe2f72de0c11401dbf919e498474b9337fe5220bdb70b",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/sortAscending.json": {
+      "path": "icons/sortAscending.json",
+      "mediaType": "application/json",
+      "sha256": "48e0257eee825721ec18f8894a98ade924abe8863a7c362f65dda8b6b4396754",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/sortDescending.json": {
+      "path": "icons/sortDescending.json",
+      "mediaType": "application/json",
+      "sha256": "992bd15a5b753904aceffbb79d4210d9a389ffd54b29a210fd88394f9c654d88",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/sortNeutral.json": {
+      "path": "icons/sortNeutral.json",
+      "mediaType": "application/json",
+      "sha256": "3806c004175c90f6a82a571709a6d68459f425f84f36c81bb950b9fa94b05fab",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/sparkles.json": {
+      "path": "icons/sparkles.json",
+      "mediaType": "application/json",
+      "sha256": "df88b49cdeb354b9e8831dd7b848eabce87e728f3430af301bf6eb6d10846a5f",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/star.json": {
+      "path": "icons/star.json",
+      "mediaType": "application/json",
+      "sha256": "4b3995882ced6a1316f7eaade45e825cca958b9e9a64f6472e037a6a7ba48666",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/sun.json": {
+      "path": "icons/sun.json",
+      "mediaType": "application/json",
+      "sha256": "eb62fcec95c05da70f042d1651d1407326f07a1971fb9e6179c3de0b4c93b202",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/telegram.json": {
+      "path": "icons/telegram.json",
+      "mediaType": "application/json",
+      "sha256": "e4e15edde61555c76ef136db63a2e1e619c1e00dbaf8971c5d421750829ec880",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/terminal.json": {
+      "path": "icons/terminal.json",
+      "mediaType": "application/json",
+      "sha256": "bd4aeea7ef285c3cca9d880e960f5efec6f8fd159da4a26d07cd7699fc940a05",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/trash.json": {
+      "path": "icons/trash.json",
+      "mediaType": "application/json",
+      "sha256": "04c89cb6eb372d0623db4acd53aeeb8ee41ec2cdb25ee460ca65c3e05dbe9fa7",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/unlock.json": {
+      "path": "icons/unlock.json",
+      "mediaType": "application/json",
+      "sha256": "bdd536409cc0488166edfd9c37dcd128a680b2cbabd780f76da00f92feed1bb7",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/upload.json": {
+      "path": "icons/upload.json",
+      "mediaType": "application/json",
+      "sha256": "ea07546cb4d4a15f7771a9906192fb4a41922d198586ad91af32be6dccb7b7f8",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/user.json": {
+      "path": "icons/user.json",
+      "mediaType": "application/json",
+      "sha256": "4c0eef89f1ee10a16fb9f8f03460874f51f829fd0b46414d69604520df3dd5ac",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/userCheck.json": {
+      "path": "icons/userCheck.json",
+      "mediaType": "application/json",
+      "sha256": "619ef0ad5839f371dada3c7b51c33f38f0e394269cc58fb3fc38fe354c9ae138",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/userMinus.json": {
+      "path": "icons/userMinus.json",
+      "mediaType": "application/json",
+      "sha256": "ad81c4606770852103414e88b6c1a8cdf5b6dfb7a42657c53e3a80fe5ab91639",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/userPlus.json": {
+      "path": "icons/userPlus.json",
+      "mediaType": "application/json",
+      "sha256": "f5f138ad1f302e8de398d16de0144dda898dd1d0d6b018bd2290eee59bf7ec7e",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/users.json": {
+      "path": "icons/users.json",
+      "mediaType": "application/json",
+      "sha256": "71c00a56a8aaafd265d2d77626b26bccb0aea5127ff7b43cab8448cb29c13cc9",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/vk.json": {
+      "path": "icons/vk.json",
+      "mediaType": "application/json",
+      "sha256": "f9b970900eaa8cb11100ae786e23f731f821492094e419e9eb363809cd3d1f93",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/wallet.json": {
+      "path": "icons/wallet.json",
+      "mediaType": "application/json",
+      "sha256": "47c7df19127b49a39c49e4368f6c15411862b4fbf753151b01377fa9d43decef",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/warning.json": {
+      "path": "icons/warning.json",
+      "mediaType": "application/json",
+      "sha256": "1a4c5b785ca3ba6b0fd2d52f41c2134cf9dfd6cd5b13fe187afbeaa43c6c3a6d",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/x.json": {
+      "path": "icons/x.json",
+      "mediaType": "application/json",
+      "sha256": "ae11338919192b56f66ed40b3891139ffa09b08170103f2873291a085fcbaace",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/xCircle.json": {
+      "path": "icons/xCircle.json",
+      "mediaType": "application/json",
+      "sha256": "74ee76c46b0f90ec83f9f942fc929d9916fecadb4264e50bc2e6fbf1d46a2b77",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/xmark.json": {
+      "path": "icons/xmark.json",
+      "mediaType": "application/json",
+      "sha256": "f8a0ab4aef1947ec21ef4fc4b7ee39a7dc05836f661c1f3c1160e191d1b87afa",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "icons/youtube.json": {
+      "path": "icons/youtube.json",
+      "mediaType": "application/json",
+      "sha256": "3fc5dd172a9d117f26ea15d24682f6e0a4dcf6758c275274024322c537bb0c00",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "."
+      }
+    },
+    "js/runtime-forms.mjs": {
+      "path": "js/runtime-forms.mjs",
+      "mediaType": "text/javascript",
+      "sha256": "e92ac6d3240d54c0ceb82f87560ac61a84555be0234dba9545c120038e7d5d71",
+      "source": {
+        "package": "@codemonster-ru/ui-runtime",
+        "version": "2.0.2",
+        "export": "."
+      }
+    },
+    "js/runtime.mjs": {
+      "path": "js/runtime.mjs",
+      "mediaType": "text/javascript",
+      "sha256": "9a4aca32c8f4aaeddd839350a7207f3b04f518d2eb83de0797ce911a91da435e",
+      "source": {
+        "package": "@codemonster-ru/ui-runtime",
+        "version": "2.0.2",
+        "export": "."
+      }
+    },
+    "licenses/floater.js.txt": {
+      "path": "licenses/floater.js.txt",
+      "mediaType": "text/plain",
+      "sha256": "bbfeaddd09cbdc2b5fb9a5fb82c841ae57503bda4c19aa92d9163cd5d64f5527",
+      "source": {
+        "package": "@codemonster-ru/floater.js",
+        "version": "1.0.12",
+        "export": "./LICENSE.md"
+      }
+    },
+    "licenses/icon-brands.json": {
+      "path": "licenses/icon-brands.json",
+      "mediaType": "application/json",
+      "sha256": "4d861261ddd69c7f762aaf7c86d0481150a880915519bb9b8ac51617aab7cae3",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "./catalog"
+      }
+    },
+    "licenses/ui-css.txt": {
+      "path": "licenses/ui-css.txt",
+      "mediaType": "text/plain",
+      "sha256": "21ee078db351e81bca19cd4846f0e17fd6fb15ed2962359e5429673b4b234e36",
       "source": {
         "package": "@codemonster-ru/ui-css",
-        "version": "2.0.0-dev.0",
-        "export": "./tooltip.css"
+        "version": "2.0.2",
+        "export": "./LICENSE"
+      }
+    },
+    "licenses/ui-icons.txt": {
+      "path": "licenses/ui-icons.txt",
+      "mediaType": "text/plain",
+      "sha256": "21ee078db351e81bca19cd4846f0e17fd6fb15ed2962359e5429673b4b234e36",
+      "source": {
+        "package": "@codemonster-ru/ui-icons",
+        "version": "2.0.3",
+        "export": "./LICENSE"
+      }
+    },
+    "licenses/ui-runtime.txt": {
+      "path": "licenses/ui-runtime.txt",
+      "mediaType": "text/plain",
+      "sha256": "21ee078db351e81bca19cd4846f0e17fd6fb15ed2962359e5429673b4b234e36",
+      "source": {
+        "package": "@codemonster-ru/ui-runtime",
+        "version": "2.0.2",
+        "export": "./LICENSE"
+      }
+    },
+    "licenses/ui-tokens.txt": {
+      "path": "licenses/ui-tokens.txt",
+      "mediaType": "text/plain",
+      "sha256": "21ee078db351e81bca19cd4846f0e17fd6fb15ed2962359e5429673b4b234e36",
+      "source": {
+        "package": "@codemonster-ru/ui-tokens",
+        "version": "2.0.2",
+        "export": "./LICENSE"
+      }
+    },
+    "licenses/ui-utilities.txt": {
+      "path": "licenses/ui-utilities.txt",
+      "mediaType": "text/plain",
+      "sha256": "21ee078db351e81bca19cd4846f0e17fd6fb15ed2962359e5429673b4b234e36",
+      "source": {
+        "package": "@codemonster-ru/ui-utilities",
+        "version": "2.0.2",
+        "export": "./LICENSE"
       }
     }
   }

@@ -44,7 +44,7 @@ final class UiComponentProviderTest extends TestCase
 {
     public function testRegistersTheCodeMonsterPrefix(): void
     {
-        $provider = new UiComponentProvider();
+        $provider = \Codemonster\Ui\Tests\Support\TestProvider::create(sys_get_temp_dir() . '/ui-provider-' . bin2hex(random_bytes(8)));
         $registry = new ComponentRegistry();
 
         $registry->register($provider);

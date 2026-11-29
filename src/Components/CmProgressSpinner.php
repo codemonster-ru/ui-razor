@@ -28,6 +28,10 @@ final readonly class CmProgressSpinner implements ComponentInterface
             ['neutral', 'primary', 'success', 'info', 'warning', 'help', 'danger', 'contrast'],
             'primary',
         );
+        $strokeWidth = $props->stringOrNumber('stroke-width', 4);
+        if (!is_numeric($strokeWidth) || !is_finite((float) $strokeWidth) || (float) $strokeWidth <= 0) {
+            throw new InvalidArgumentException('ProgressSpinner stroke width must be a positive number.');
+        }
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-progress-spinner', "cm-progress-spinner--{$size}")
@@ -37,6 +41,7 @@ final readonly class CmProgressSpinner implements ComponentInterface
 
         return RenderedHtml::fromTrustedString(rtrim($this->views->render('components.progress-spinner', [
             'label' => $label,
+            'strokeWidth' => $strokeWidth,
             'classes' => $classes,
             'attributes' => $attributes->without([
                 'class', 'role', 'aria-label', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow',

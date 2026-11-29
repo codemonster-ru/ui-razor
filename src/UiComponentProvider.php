@@ -30,6 +30,7 @@ use Codemonster\Ui\Components\CmDropdown;
 use Codemonster\Ui\Components\CmDrawer;
 use Codemonster\Ui\Components\CmField;
 use Codemonster\Ui\Components\CmFieldset;
+use Codemonster\Ui\Components\CmFormLayout;
 use Codemonster\Ui\Components\CmGrid;
 use Codemonster\Ui\Components\CmIcon;
 use Codemonster\Ui\Components\CmIconButton;
@@ -52,23 +53,37 @@ use Codemonster\Ui\Components\CmSwitch;
 use Codemonster\Ui\Components\CmTable;
 use Codemonster\Ui\Components\CmTableOfContents;
 use Codemonster\Ui\Components\CmTabs;
-use Codemonster\Ui\Components\CmTag;
 use Codemonster\Ui\Components\CmThemeSwitch;
 use Codemonster\Ui\Components\CmTextarea;
 use Codemonster\Ui\Components\CmTooltip;
+use Codemonster\Ui\Components\CmGroupBox;
+use Codemonster\Ui\Components\CmPageHeader;
+use Codemonster\Ui\Components\CmSkeletonGate;
+use Codemonster\Ui\Layouts\CmAuthLayout;
+use Codemonster\Ui\Layouts\CmErrorLayout;
+use Codemonster\Ui\Layouts\CmLayoutArea;
 use Codemonster\View\EngineInterface;
 use Codemonster\View\Locator\DefaultLocator;
 
 final readonly class UiComponentProvider implements ComponentProviderInterface
 {
-    private EngineInterface $views;
-
-    public function __construct(?EngineInterface $views = null)
+    public function __construct(private EngineInterface $views)
     {
-        $this->views = $views ?? new RazorEngine(
+    }
+
+    public static function withCache(string $privateCacheDirectory): self
+    {
+        $cache = realpath($privateCacheDirectory);
+        $permissions = $cache !== false ? fileperms($cache) : false;
+        if ($cache === false || !is_dir($cache) || !is_writable($cache)
+            || (DIRECTORY_SEPARATOR === '/' && ($permissions === false || ($permissions & 0077) !== 0))) {
+            throw new \InvalidArgumentException('Provide an existing, private, writable Razor cache directory.');
+        }
+
+        return new self(new RazorEngine(
             new DefaultLocator(dirname(__DIR__) . '/resources/views'),
-            cachePath: sys_get_temp_dir() . '/codemonster_ui_razor',
-        );
+            cachePath: $cache,
+        ));
     }
 
     public function prefix(): string
@@ -79,6 +94,16 @@ final readonly class UiComponentProvider implements ComponentProviderInterface
     public function components(): array
     {
         return [
+            'group-box' => new CmGroupBox($this->views),
+            'page-header' => new CmPageHeader($this->views),
+            'skeleton-gate' => new CmSkeletonGate($this->views),
+            'auth-layout' => new CmAuthLayout($this->views),
+            'error-layout' => new CmErrorLayout($this->views),
+            'header-area' => new CmLayoutArea($this->views, 'header'),
+            'sidebar-area' => new CmLayoutArea($this->views, 'sidebar'),
+            'content-area' => new CmLayoutArea($this->views, 'content'),
+            'aside-area' => new CmLayoutArea($this->views, 'aside'),
+            'footer-area' => new CmLayoutArea($this->views, 'footer'),
             'accordion' => new CmAccordion($this->views),
             'admin-layout' => new CmAdminLayout($this->views),
             'admin-shell' => new CmAdminShell($this->views),
@@ -103,6 +128,7 @@ final readonly class UiComponentProvider implements ComponentProviderInterface
             'drawer' => new CmDrawer($this->views),
             'field' => new CmField($this->views),
             'fieldset' => new CmFieldset($this->views),
+            'form-layout' => new CmFormLayout($this->views),
             'grid' => new CmGrid($this->views),
             'icon' => new CmIcon($this->views),
             'icon-button' => new CmIconButton($this->views),
@@ -125,7 +151,6 @@ final readonly class UiComponentProvider implements ComponentProviderInterface
             'table' => new CmTable($this->views),
             'table-of-contents' => new CmTableOfContents($this->views),
             'tabs' => new CmTabs($this->views),
-            'tag' => new CmTag($this->views),
             'theme-switch' => new CmThemeSwitch($this->views),
             'textarea' => new CmTextarea($this->views),
             'tooltip' => new CmTooltip($this->views),

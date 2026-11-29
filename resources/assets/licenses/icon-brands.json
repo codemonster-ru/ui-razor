@@ -1,0 +1,141 @@
+{
+  "github": {
+    "title": "GitHub",
+    "keywords": [
+      "github",
+      "brand",
+      "logo",
+      "social",
+      "octocat"
+    ],
+    "brand": {
+      "source": "https://github.com/logos",
+      "guidelines": "https://github.com/logos",
+      "license": "Trademark (GitHub, Inc.)",
+      "isTrademark": true
+    },
+    "variants": [
+      "solid"
+    ],
+    "style": "solid"
+  },
+  "telegram": {
+    "title": "Telegram",
+    "keywords": [
+      "telegram",
+      "brand",
+      "logo",
+      "social",
+      "messenger"
+    ],
+    "brand": {
+      "source": "https://telegram.org/tour/screenshots",
+      "license": "Trademark (Telegram FZ-LLC / Telegram Messenger LLP)",
+      "isTrademark": true
+    },
+    "variants": [
+      "solid"
+    ],
+    "style": "solid"
+  },
+  "vk": {
+    "title": "VK",
+    "keywords": [
+      "vk",
+      "vkontakte",
+      "brand",
+      "logo",
+      "social"
+    ],
+    "brand": {
+      "source": "https://vk.com/brand",
+      "guidelines": "https://vk.com/brand",
+      "license": "Trademark (VK Company Limited)",
+      "isTrademark": true
+    },
+    "variants": [
+      "solid"
+    ],
+    "style": "solid"
+  },
+  "x": {
+    "title": "X",
+    "keywords": [
+      "x",
+      "twitter",
+      "brand",
+      "logo",
+      "social"
+    ],
+    "brand": {
+      "source": "https://x.com",
+      "guidelines": "https://about.x.com/en/who-we-are/brand-toolkit",
+      "license": "Trademark (X Corp.)",
+      "isTrademark": true
+    },
+    "variants": [
+      "solid"
+    ],
+    "style": "solid"
+  },
+  "youtube": {
+    "title": "YouTube",
+    "keywords": [
+      "youtube",
+      "brand",
+      "logo",
+      "video",
+      "social"
+    ],
+    "brand": {
+      "source": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors",
+      "guidelines": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors",
+      "license": "Trademark (Google LLC / YouTube)",
+      "isTrademark": true
+    },
+    "variants": [
+      "solid"
+    ],
+    "style": "solid"
+  },
+  "facebook": {
+    "title": "Facebook",
+    "keywords": [
+      "facebook",
+      "brand",
+      "logo",
+      "social",
+      "meta"
+    ],
+    "brand": {
+      "source": "https://about.meta.com/brand/resources/facebook/logo",
+      "guidelines": "https://about.meta.com/brand/resources/facebook/logo",
+      "license": "Trademark (Meta Platforms, Inc.)",
+      "isTrademark": true
+    },
+    "variants": [
+      "solid"
+    ],
+    "style": "solid"
+  },
+  "instagram": {
+    "title": "Instagram",
+    "keywords": [
+      "instagram",
+      "brand",
+      "logo",
+      "social",
+      "meta"
+    ],
+    "brand": {
+      "source": "https://about.meta.com/brand/resources/instagram",
+      "guidelines": "https://about.meta.com/brand/resources/instagram",
+      "license": "Trademark (Meta Platforms, Inc.)",
+      "isTrademark": true
+    },
+    "variants": [
+      "solid"
+    ],
+    "style": "solid"
+  }
+}

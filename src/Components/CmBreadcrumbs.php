@@ -10,6 +10,7 @@ use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
 use Codemonster\Ui\Support\PropBag;
+use Codemonster\Ui\Support\Url;
 use Codemonster\View\EngineInterface;
 use InvalidArgumentException;
 
@@ -60,7 +61,7 @@ final class CmBreadcrumbs implements ComponentInterface
             $currentCount += $current ? 1 : 0;
             $items[] = [
                 'label' => $value['label'],
-                'href' => $value['href'] ?? null,
+                'href' => Url::link($value['href'] ?? null),
                 'disabled' => $value['disabled'] ?? false,
                 'current' => $current,
             ];

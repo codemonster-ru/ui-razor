@@ -10,6 +10,7 @@ use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
 use Codemonster\Ui\Support\PropBag;
+use Codemonster\Ui\Support\Url;
 use Codemonster\View\EngineInterface;
 use InvalidArgumentException;
 
@@ -22,7 +23,7 @@ final class CmAvatar implements ComponentInterface
     public function render(ComponentRenderContext $context): RenderedHtml
     {
         $props = new PropBag($context->props());
-        $image = $props->nullableString('image');
+        $image = Url::resource($props->nullableString('image'));
         $imageAlt = $props->string('image-alt');
         $label = $props->nullableString('label');
         $size = $props->oneOf('size', ['sm', 'md', 'lg'], 'md');

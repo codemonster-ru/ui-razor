@@ -9,6 +9,7 @@ use Codemonster\Razor\Components\Contracts\ComponentInterface;
 use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
+use Codemonster\Ui\Support\CssValue;
 use Codemonster\Ui\Support\PropBag;
 use Codemonster\View\EngineInterface;
 use InvalidArgumentException;
@@ -20,7 +21,7 @@ final readonly class CmProgressBar implements ComponentInterface
     public function render(ComponentRenderContext $context): RenderedHtml
     {
         $props = new PropBag($context->props());
-        $label = $props->string('label');
+        $label = $props->string('label', 'Progress');
         if (trim($label) === '') throw new InvalidArgumentException('ProgressBar label must be a non-empty string.');
         $value = $this->number($props->stringOrNumber('value', 0), 'value');
         $max = $this->number($props->stringOrNumber('max', 100), 'max');
@@ -28,7 +29,11 @@ final readonly class CmProgressBar implements ComponentInterface
         $normalizedValue = !is_finite($value) ? 0.0 : min(max($value, 0.0), $normalizedMax);
         $percentage = ($normalizedValue / $normalizedMax) * 100;
         $indeterminate = $props->bool('indeterminate');
-        $showValue = $props->bool('showValue', $props->bool('show-value'));
+        $showValue = $props->bool('show-value');
+        $striped = $props->bool('striped');
+        $animated = $props->bool('animated');
+        $height = $props->stringOrNumber('height');
+        $height = $height === null ? null : CssValue::length($height);
         $tone = $props->oneOf(
             'tone',
             ['neutral', 'primary', 'success', 'info', 'warning', 'help', 'danger', 'contrast'],
@@ -37,6 +42,8 @@ final readonly class CmProgressBar implements ComponentInterface
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-progress-bar')
+            ->addWhen($striped, 'cm-progress-bar--striped')
+            ->addWhen($animated, 'cm-progress-bar--animated')
             ->addWhen($indeterminate, 'cm-progress-bar--indeterminate')
             ->addWhen($tone !== 'primary', "cm-progress-bar--{$tone}")
             ->add($this->className($attributes))
@@ -49,10 +56,11 @@ final readonly class CmProgressBar implements ComponentInterface
             'percentage' => $this->formatNumber($percentage),
             'valueLabel' => (string) round($percentage) . '%',
             'indeterminate' => $indeterminate,
+            'height' => $height,
             'showValue' => $showValue,
             'classes' => $classes,
             'attributes' => $attributes->without([
-                'class', 'role', 'aria-label', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow',
+                'class', 'style', 'role', 'aria-label', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow',
             ])->render(),
         ]), "\r\n"));
     }

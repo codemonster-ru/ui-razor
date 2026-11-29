@@ -24,10 +24,11 @@ final class Icons
 
     /** @var array<string, array<string, array{body: string, viewBox: string}>> */
     private static array $cache = [];
+    private static int $nextScope = 0;
 
     private static function directory(): string
     {
-        return dirname(__DIR__, 2) . '/resources/icons';
+        return dirname(__DIR__, 2) . '/resources/assets/icons';
     }
 
     /**
@@ -74,6 +75,21 @@ final class Icons
         self::$cache[$name] = $decoded;
 
         return $decoded;
+    }
+
+    public static function scopeBody(string $body, ?string $id = null): string
+    {
+        if (!str_contains($body, ' id="')) {
+            return $body;
+        }
+
+        $scope = $id !== null ? 'cm-icon-' . bin2hex($id) : 'cm-icon-instance-' . self::$nextScope++;
+
+        return preg_replace_callback(
+            '/(?<=\bid="|href="#|url\(#)[a-zA-Z0-9_-]+/',
+            static fn (array $match): string => $scope . '-' . $match[0],
+            $body,
+        ) ?? $body;
     }
 
     /** @return list<string> */

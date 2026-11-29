@@ -9,10 +9,10 @@
   "require": {
     "php": ">=8.2",
     "codemonster-ru/razor": "^2.1",
-    "codemonster-ru/view": "^2.0"
+    "codemonster-ru/view": "^2.1"
   },
   "require-dev": {
-    "phpstan/phpstan": "^2.1",
+    "phpstan/phpstan": "^2.3.7",
     "phpunit/phpunit": "^11.5"
   },
   "autoload": {
@@ -29,7 +29,16 @@
     "exclude": [
       "/phpstan.neon.dist",
       "/phpunit.xml.dist",
-      "/tests"
+      "/tests",
+      "/.github",
+      "/.cache",
+      "/examples",
+      "/node_modules",
+      "/contracts",
+      "/scripts",
+      "/package.json",
+      "/package-lock.json",
+      "/playwright.config.mjs"
     ]
   },
   "scripts": {
@@ -42,5 +51,8 @@
   },
   "config": {
     "sort-packages": true
+  },
+  "suggest": {
+    "ext-intl": "Locale-aware DatePicker output outside the default en-US format."
   }
 }

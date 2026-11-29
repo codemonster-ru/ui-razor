@@ -10,6 +10,8 @@ use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
 use Codemonster\Ui\Support\PropBag;
+use Codemonster\Ui\Support\MenuIcon;
+use Codemonster\Ui\Support\Url;
 use Codemonster\View\EngineInterface;
 use InvalidArgumentException;
 
@@ -28,7 +30,10 @@ final class CmMenuBar implements ComponentInterface
     {
         $props = new PropBag($context->props());
         $items = $this->normalizeItems($props->array('items'));
-        $requested = $props->nullableArray('openPath');
+        $requested = $props->nullableArray('open-path');
+        $active = $props->nullableString('model-value', $props->nullableString('default-value'));
+        $variant = $props->oneOf('variant', ['default', 'pills'], 'default');
+        $label = $props->string('aria-label', 'Main menu');
         $openPath = $requested === null
             ? []
             : array_values(array_filter($requested, static fn (mixed $value): bool => is_string($value)));
@@ -36,12 +41,15 @@ final class CmMenuBar implements ComponentInterface
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-menu-bar')
+            ->addWhen($variant === 'pills', 'cm-menu-bar--pills')
             ->add($this->optionalString($attributes->get('class')))
             ->value();
 
+        $tabAssigned = false;
+
         return RenderedHtml::fromTrustedString(rtrim($this->views->render('components.menu-bar', [
-            'nodes' => $this->buildNodes($items, 0, $openPath),
-            'ariaLabel' => $props->string('ariaLabel', 'Main menu'),
+            'nodes' => $this->buildNodes($context, $items, 0, $openPath, $active, $tabAssigned),
+            'ariaLabel' => $label,
             'classes' => $classes,
             'attributes' => $attributes->without(['class', 'aria-label', 'data-cm-controller'])->render(),
         ]), "\r\n"));
@@ -53,14 +61,18 @@ final class CmMenuBar implements ComponentInterface
      *
      * @return list<array<string, mixed>>
      */
-    private function buildNodes(array $items, int $depth, array $openPath): array
+    private function buildNodes(ComponentRenderContext $context, array $items, int $depth, array $openPath, ?string $active, bool &$tabAssigned): array
     {
         $nodes = [];
 
         foreach ($items as $item) {
             /** @var list<array<string, mixed>> $children */
             $children = $item['children'];
-            $isBranch = $children !== [];
+            $group = $item['kind'] === 'group';
+            $isBranch = !$group && $children !== [];
+            $isActive = !$group && !$isBranch && $item['value'] === $active;
+            $tabIndex = $depth === 0 && !$group && !$item['disabled'] && !$tabAssigned ? 0 : -1;
+            $tabAssigned = $tabAssigned || $tabIndex === 0;
             $isOpen = in_array($item['value'], $openPath, true);
             $isLink = $item['href'] !== null;
 
@@ -75,24 +87,37 @@ final class CmMenuBar implements ComponentInterface
                 ->addWhen($isBranch, 'cm-menu-bar__item--branch')
                 ->addWhen($depth === 0, 'cm-menu-bar__item--top')
                 ->addWhen($isBranch && $isOpen, 'cm-menu-bar__item--open')
+                ->addWhen($isActive, 'cm-menu-bar__item--active')
                 ->value();
 
+            /** @var string $itemValue */
+            $itemValue = $item['value'];
+            $slot = 'item' . str_replace(' ', '', ucwords(str_replace('-', ' ', $itemValue)));
+            /** @var string|null $leading */
+            $leading = $item['leadingIcon'];
+            $external = $isLink && $item['target'] === '_blank';
             $nodes[] = [
                 'branch' => $isBranch,
+                'group' => $group,
+                'active' => $isActive,
+                'tabIndex' => $tabIndex,
+                'itemContent' => $context->hasSlot($slot) ? $context->slot($slot) : null,
+                'leadingIcon' => MenuIcon::render($this->views, $leading),
+                'externalIcon' => $external ? MenuIcon::render($this->views, 'externalLink') : null,
                 'tag' => $isLink ? 'a' : 'button',
                 'value' => $item['value'],
                 'label' => $item['label'],
                 'depth' => $depth,
                 'href' => $isLink && !$item['disabled'] ? $item['href'] : null,
-                'target' => $isLink ? $item['target'] : null,
-                'rel' => $isLink ? $item['rel'] : null,
+                'target' => $isLink && !$item['disabled'] ? $item['target'] : null,
+                'rel' => $isLink && !$item['disabled'] ? $item['rel'] : null,
                 'open' => $isOpen,
                 'disabled' => $item['disabled'],
                 'ariaDisabled' => $isLink && $item['disabled'],
                 'nativeDisabled' => !$isLink && !$isBranch && $item['disabled'],
                 'nodeClasses' => $nodeClasses,
                 'itemClasses' => $itemClasses,
-                'children' => $isBranch ? $this->buildNodes($children, $depth + 1, $openPath) : [],
+                'children' => $children === [] ? [] : $this->buildNodes($context, $children, $group ? $depth : $depth + 1, $openPath, $active, $tabAssigned),
             ];
         }
 
@@ -118,9 +143,11 @@ final class CmMenuBar implements ComponentInterface
             $normalized[] = [
                 'value' => $item['value'],
                 'label' => $item['label'],
-                'href' => is_string($item['href'] ?? null) ? $item['href'] : null,
+                'href' => is_string($item['href'] ?? null) ? Url::link($item['href']) : null,
                 'target' => is_string($item['target'] ?? null) ? $item['target'] : null,
-                'rel' => is_string($item['rel'] ?? null) ? $item['rel'] : null,
+                'rel' => Url::linkRel(is_string($item['target'] ?? null) ? $item['target'] : null, is_string($item['rel'] ?? null) ? $item['rel'] : null),
+                'kind' => ($item['kind'] ?? null) === 'group' ? 'group' : 'item',
+                'leadingIcon' => is_string($item['leading-icon'] ?? null) ? $item['leading-icon'] : null,
                 'disabled' => ($item['disabled'] ?? false) === true,
                 'children' => is_array($children) ? $this->normalizeItems($children) : [],
             ];

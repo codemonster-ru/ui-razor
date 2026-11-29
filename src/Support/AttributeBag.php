@@ -9,11 +9,21 @@ use Stringable;
 
 final readonly class AttributeBag implements Stringable
 {
+    private const BOOLEAN = [
+        'autofocus', 'checked', 'disabled', 'hidden', 'inert', 'multiple', 'novalidate',
+        'formnovalidate', 'open', 'readonly', 'required', 'reversed', 'selected',
+    ];
+    private const IDREF = [
+        'aria-activedescendant', 'aria-controls', 'aria-describedby', 'aria-details',
+        'aria-errormessage', 'aria-flowto', 'aria-labelledby', 'aria-owns', 'for', 'form',
+    ];
+
     /** @param array<string, mixed> $attributes */
     public function __construct(private array $attributes)
     {
         foreach (array_keys($attributes) as $name) {
-            if (preg_match('/^[a-z][a-z0-9_.:-]*$/D', $name) !== 1 || preg_match('/^on[a-z]/', $name) === 1) {
+            if (preg_match('/^[a-z][a-z0-9_.:-]*$/D', $name) !== 1 || str_starts_with($name, 'on')
+                || in_array($name, ['srcdoc', 'ping', 'attributionsrc', 'is', 'xmlns', 'xmlns:xlink'], true)) {
                 throw new InvalidArgumentException("Unsafe HTML attribute name [{$name}].");
             }
         }
@@ -22,6 +32,16 @@ final readonly class AttributeBag implements Stringable
     public function get(string $name, mixed $default = null): mixed
     {
         return array_key_exists($name, $this->attributes) ? $this->attributes[$name] : $default;
+    }
+
+    public function text(string $name): ?string
+    {
+        $value = $this->get($name);
+        if ($value === null || is_string($value)) {
+            return $value;
+        }
+
+        throw new InvalidArgumentException("Component attribute [{$name}] must be a string.");
     }
 
     /** @param list<string> $names */
@@ -35,21 +55,31 @@ final readonly class AttributeBag implements Stringable
         $html = '';
 
         foreach ($this->attributes as $name => $value) {
-            if ($value === null || $value === false) {
+            if ($value === null) {
                 continue;
             }
 
-            if ($value === true) {
-                $html .= ' ' . $name;
+            if (in_array($name, self::BOOLEAN, true)) {
+                if (!is_bool($value)) {
+                    throw new InvalidArgumentException("HTML boolean attribute [{$name}] must be boolean.");
+                }
+                if ($value) {
+                    $html .= ' ' . $name;
+                }
                 continue;
             }
 
-            if (!is_string($value) && !is_int($value) && !is_float($value) && !$value instanceof Stringable) {
+            if (is_bool($value) && (str_starts_with($name, 'aria-') || str_starts_with($name, 'data-'))) {
+                $value = $value ? 'true' : 'false';
+            }
+
+            if (!is_string($value) && !is_int($value) && !is_float($value)) {
                 throw new InvalidArgumentException(
                     "HTML attribute [{$name}] cannot render value of type [" . get_debug_type($value) . '].',
                 );
             }
 
+            $value = $this->validateValue($name, (string) $value);
             $html .= ' ' . $name . '="' . htmlspecialchars(
                 (string) $value,
                 ENT_QUOTES | ENT_SUBSTITUTE,
@@ -58,6 +88,20 @@ final readonly class AttributeBag implements Stringable
         }
 
         return $html;
+    }
+
+    private function validateValue(string $name, string $value): string
+    {
+        return match (true) {
+            $name === 'href' => Url::link($value) ?? '',
+            in_array($name, ['src', 'action', 'formaction', 'poster', 'cite', 'longdesc'], true) => Url::resource($value) ?? '',
+            $name === 'srcset' => Url::sourceSet($value),
+            $name === 'style' => CssValue::forwardedStyle($value),
+            $name === 'id' => DomId::required($value),
+            in_array($name, self::IDREF, true) => DomId::references($value),
+            $name === 'xlink:href' => throw new InvalidArgumentException('Unsupported forwarded SVG reference.'),
+            default => $value,
+        };
     }
 
     public function __toString(): string

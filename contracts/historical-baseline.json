@@ -1,0 +1,360 @@
+{
+  "description": "Significant DOM results before implementation against the pinned 2.0 cohort. Historical results are not release qualification.",
+  "revisions": {
+    "v1.1.0": {
+      "commit": "cc5cecd0c12bc1278deea477a5b3f1ec050ceb2b",
+      "matchingCases": 92,
+      "renderedCases": 141,
+      "components": 37,
+      "historicalTests": 203
+    },
+    "initial-main": {
+      "commit": "04cba3a3efea9c9392fe3171031e0b3804dd2749",
+      "matchingCases": 106,
+      "renderedCases": 166,
+      "components": 49,
+      "historicalTests": 240
+    }
+  },
+  "publishedTags": [
+    "cm-accordion",
+    "cm-alert",
+    "cm-avatar",
+    "cm-badge",
+    "cm-breadcrumbs",
+    "cm-button",
+    "cm-card",
+    "cm-checkbox",
+    "cm-command-palette",
+    "cm-container",
+    "cm-data-table",
+    "cm-date-picker",
+    "cm-dialog",
+    "cm-divider",
+    "cm-drawer",
+    "cm-dropdown",
+    "cm-field",
+    "cm-fieldset",
+    "cm-grid",
+    "cm-icon-button",
+    "cm-inline",
+    "cm-input",
+    "cm-link",
+    "cm-menu",
+    "cm-popover",
+    "cm-progress-bar",
+    "cm-progress-spinner",
+    "cm-radio",
+    "cm-section",
+    "cm-select",
+    "cm-skeleton",
+    "cm-stack",
+    "cm-switch",
+    "cm-table",
+    "cm-tabs",
+    "cm-textarea",
+    "cm-tooltip"
+  ],
+  "components": {
+    "accordion": {
+      "v1.1.0": 5,
+      "initial-main": 5,
+      "cases": 5
+    },
+    "admin-layout": {
+      "v1.1.0": null,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "admin-shell": {
+      "v1.1.0": null,
+      "initial-main": 1,
+      "cases": 1
+    },
+    "alert": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "app-shell": {
+      "v1.1.0": null,
+      "initial-main": 0,
+      "cases": 2
+    },
+    "aside-area": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "auth-layout": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "avatar": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "badge": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 4
+    },
+    "breadcrumbs": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "button": {
+      "v1.1.0": 10,
+      "initial-main": 11,
+      "cases": 11
+    },
+    "card": {
+      "v1.1.0": 5,
+      "initial-main": 5,
+      "cases": 5
+    },
+    "checkbox": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 3
+    },
+    "column-chooser": {
+      "v1.1.0": null,
+      "initial-main": 0,
+      "cases": 1
+    },
+    "command-palette": {
+      "v1.1.0": 5,
+      "initial-main": 5,
+      "cases": 6
+    },
+    "container": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 3
+    },
+    "content-area": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "data-table": {
+      "v1.1.0": 1,
+      "initial-main": 1,
+      "cases": 7
+    },
+    "date-picker": {
+      "v1.1.0": 0,
+      "initial-main": 0,
+      "cases": 9
+    },
+    "dialog": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 4
+    },
+    "divider": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "document-layout": {
+      "v1.1.0": null,
+      "initial-main": 0,
+      "cases": 1
+    },
+    "drawer": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 6
+    },
+    "dropdown": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 5
+    },
+    "error-layout": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "field": {
+      "v1.1.0": 1,
+      "initial-main": 1,
+      "cases": 6
+    },
+    "fieldset": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "footer-area": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "form-layout": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "grid": {
+      "v1.1.0": 1,
+      "initial-main": 1,
+      "cases": 1
+    },
+    "group-box": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "header-area": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "icon-button": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 3
+    },
+    "icon": {
+      "v1.1.0": null,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "inline": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "input": {
+      "v1.1.0": 5,
+      "initial-main": 6,
+      "cases": 7
+    },
+    "link": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "menu-bar": {
+      "v1.1.0": null,
+      "initial-main": 0,
+      "cases": 5
+    },
+    "menu": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 3
+    },
+    "nav-menu": {
+      "v1.1.0": null,
+      "initial-main": 1,
+      "cases": 4
+    },
+    "page-header": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "popover": {
+      "v1.1.0": 0,
+      "initial-main": 0,
+      "cases": 4
+    },
+    "progress-bar": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 3
+    },
+    "progress-spinner": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 3
+    },
+    "radio": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 3
+    },
+    "section": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "select": {
+      "v1.1.0": 0,
+      "initial-main": 3,
+      "cases": 3
+    },
+    "setup-layout": {
+      "v1.1.0": null,
+      "initial-main": 0,
+      "cases": 1
+    },
+    "sidebar-area": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 1
+    },
+    "skeleton-gate": {
+      "v1.1.0": null,
+      "initial-main": null,
+      "cases": 2
+    },
+    "skeleton": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "stack": {
+      "v1.1.0": 1,
+      "initial-main": 1,
+      "cases": 1
+    },
+    "stepper": {
+      "v1.1.0": null,
+      "initial-main": 1,
+      "cases": 3
+    },
+    "switch": {
+      "v1.1.0": 0,
+      "initial-main": 0,
+      "cases": 4
+    },
+    "table-of-contents": {
+      "v1.1.0": null,
+      "initial-main": 1,
+      "cases": 2
+    },
+    "table": {
+      "v1.1.0": 2,
+      "initial-main": 2,
+      "cases": 2
+    },
+    "tabs": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 5
+    },
+    "textarea": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 3
+    },
+    "theme-switch": {
+      "v1.1.0": null,
+      "initial-main": 1,
+      "cases": 1
+    },
+    "tooltip": {
+      "v1.1.0": 3,
+      "initial-main": 3,
+      "cases": 4
+    }
+  }
+}

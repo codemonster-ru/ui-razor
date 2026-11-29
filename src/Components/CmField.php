@@ -9,6 +9,7 @@ use Codemonster\Razor\Components\Contracts\ComponentInterface;
 use Codemonster\Razor\Components\RenderedHtml;
 use Codemonster\Ui\Support\AttributeBag;
 use Codemonster\Ui\Support\ClassBuilder;
+use Codemonster\Ui\Support\DomId;
 use Codemonster\Ui\Support\PropBag;
 use Codemonster\View\EngineInterface;
 use InvalidArgumentException;
@@ -22,21 +23,22 @@ final class CmField implements ComponentInterface
     public function render(ComponentRenderContext $context): RenderedHtml
     {
         $props = new PropBag($context->props());
-        $controlId = $props->string('control-id');
-        if (trim($controlId) === '') {
-            throw new InvalidArgumentException('Component prop [control-id] must be a non-empty string.');
-        }
+        $controlId = DomId::required($props->string('control-id'));
 
         $label = $props->nullableString('label');
         $description = $props->nullableString('description');
         $error = $props->nullableString('error');
         $required = $props->bool('required');
+        $placement = $props->oneOf('label-placement', ['top', 'floating'], 'top');
+        $floating = $props->oneOf('floating-variant', ['in', 'on', 'over'], 'in');
         $hasDescription = $context->hasSlot('description') || ($description !== null && $description !== '');
         $hasError = $context->hasSlot('error') || ($error !== null && $error !== '');
         $invalid = $props->bool('invalid') || $hasError;
         $attributes = new AttributeBag($props->remaining());
         $classes = (new ClassBuilder())
             ->add('cm-field')
+            ->addWhen($placement === 'floating', 'cm-field--floating')
+            ->addWhen($placement === 'floating', 'cm-field--floating-' . $floating)
             ->addWhen($invalid, 'cm-field--invalid')
             ->add($this->optionalString($attributes->get('class')))
             ->value();
