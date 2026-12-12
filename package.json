@@ -10,6 +10,7 @@
     "assets": "node scripts/build-assets.mjs",
     "audit": "npm audit",
     "test:browser": "playwright test",
+    "test:html": "node scripts/check-ssr-html.mjs",
     "reference": "node scripts/build-reference.mjs",
     "test:visual": "node scripts/check-browser-parity.mjs visual",
     "test:behavior": "node scripts/check-browser-parity.mjs behavior",
@@ -27,6 +28,7 @@
     "@codemonster-ru/ui-vue": "2.0.2",
     "@playwright/test": "1.65.1",
     "esbuild": "0.28.2",
+    "parse5": "8.0.1",
     "pngjs": "7.0.0",
     "vite": "8.4.0"
   }
