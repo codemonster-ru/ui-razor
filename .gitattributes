@@ -3,9 +3,13 @@ resources/assets/** -text
 resources/assets/licenses/floater.js.txt -diff whitespace=cr-at-eol
 
 # Keep the GitHub Composer dist aligned with the verified production archive.
+/.agents export-ignore
+/.codex export-ignore
+/.engineering export-ignore
 /.gitattributes export-ignore
 /.github export-ignore
 /.gitignore export-ignore
+/AGENTS.md export-ignore
 /contracts export-ignore
 /examples export-ignore
 /scripts export-ignore

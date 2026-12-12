@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "projectName": "CodeMonster UI Razor",
+  "profile": "ui",
+  "documents": [
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "docs/release.md",
+    "docs/platform.md",
+    "docs/csp.md",
+    "docs/accessibility.md"
+  ]
+}
