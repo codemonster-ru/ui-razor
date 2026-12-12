@@ -4,13 +4,12 @@ Server-rendered CodeMonster UI components for standalone PHP, Annabel Framework,
 and applications using Annabel Razor. The package implements the `cm` catalog
 with shared markup, tokens, styles, icons, and optional Vanilla Runtime.
 
-This checkout prepares UI Razor 2.0. For the published 1.x API, use the
+This repository maintains and releases the Razor adapter for CodeMonster UI.
+For the published 1.x API, use the
 [v1.1.0 README](https://github.com/codemonster-ru/ui-razor/tree/v1.1.0).
 See [compatibility and release verification](docs/release.md) for evidence.
 
 ## Installation
-
-After a 2.x release is available:
 
 ```shell
 composer require codemonster-ru/ui-razor:^2.0
