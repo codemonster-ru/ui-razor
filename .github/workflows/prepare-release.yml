@@ -25,6 +25,7 @@ jobs:
       - run: npm run contracts
       - run: composer install --no-interaction --prefer-dist
       - run: composer check
+      - run: npm run test:html
       - name: Rebuild the asset graph and candidate twice
         run: |
           npm run assets

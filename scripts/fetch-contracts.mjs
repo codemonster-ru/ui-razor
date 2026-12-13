@@ -26,6 +26,7 @@ try {
   const needed = [
     'contracts',
     'scripts/contracts/component-cases.mjs',
+    'scripts/contracts/significant-dom.mjs',
     'scripts/contracts/behavior-scenarios.mjs',
     'scripts/visual/serve-cross-platform-cases.mjs',
     'scripts/visual/cross-platform-fixture',

@@ -22,6 +22,7 @@ npm run contracts
 npm run assets
 npm run reference
 composer check
+npm run test:html
 npm run test:browser
 npm run test:behavior
 npm run test:csp

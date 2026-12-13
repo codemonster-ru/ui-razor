@@ -71,6 +71,7 @@ jobs:
       - run: npm audit
       - run: composer install --no-interaction --prefer-dist
       - run: npm run contracts
+      - run: npm run test:html
       - name: Rebuild and verify the checked-in distribution
         run: |
           npm run assets

@@ -10,6 +10,7 @@ npm ci
 npm run contracts
 composer install
 composer check
+npm run test:html
 npm run assets
 npm run reference
 npx playwright install chromium firefox webkit
